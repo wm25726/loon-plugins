@@ -1,0 +1,35 @@
+name: Loon rules
+on:
+  schedule:
+    - cron: '27 20 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rules/sources.json'
+      - 'rules/sync.py'
+      - '.github/workflows/loon-rules.yml'
+
+permissions:
+  contents: write
+concurrency:
+  group: loon-rules
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'wm25726/loon-plugins'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and check rules
+        run: python3 rules/sync.py
+      - name: Publish validated groups
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- 'rules/*.lsr'
+          if ! git diff --cached --quiet; then
+            git commit -m '同步 Loon 订阅规则'
+            git push origin HEAD:main
+          fi
