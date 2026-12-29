@@ -1,5 +1,5 @@
 /*
-哔哩哔哩 2.0.4 — one script, one handler per route.
+哔哩哔哩 2.0.5 — one script, one handler per route.
 Biliverse ADBlock 0.7.5 / Enhanced 0.6.4 (Apache-2.0).
 ADBlock contributors: ClydeTime, VirgilClyne, app2smile, RuCu6, Maasea.
 Enhanced: VirgilClyne.
@@ -25,7 +25,6 @@ const __defaults = {
   "Home.Top_left": "mine",
   "Home.Top": "messages",
   "Bottom": "home,dynamic,mall,mine",
-  "Region.Switch": true,
   "Mine.Switch": true
 };
 const __keys = Object.keys(__defaults);
@@ -155,9 +154,10 @@ function __readArguments(raw) {
     }
   }
   if (Array.isArray(raw)) {
-    // Normalize positional lists from cached v2.0.2 and v2.0.3 plugins.
+    // Normalize positional lists from cached v2.0.2 through v2.0.4 plugins.
     if (raw.length === 22) raw = raw.filter((_, i) => ![6, 8, 10, 11].includes(i));
     if (raw.length === 18) raw = raw.filter((_, i) => i !== 11 && i !== 12);
+    if (raw.length === 16) raw = raw.filter((_, i) => i !== 14);
     raw.forEach((value, index) => {
       if (value && typeof value === 'object') put(value);
       else if (index < __keys.length) result[__keys[index]] = value;
@@ -369,10 +369,10 @@ function localSettings(options, config) {
   if (options.hideTopTabs && !tabs.includes('2037') && tabs.length) tabs.unshift('2037');
   home.Tab = !options.hideTopTabs && saved?.[0]==="0" ? ["0"] : tabs.length ? tabs : config.RegionList.defaultShortcut;
   return {Home:home, Bottom:list(options.Bottom), Mine:{...settings.Mine, ...options.Mine},
-    Region:{Switch:options.Region.Switch,Index:settings.Region.Index.map(Number)}};
+    Region:{Index:settings.Region.Index.map(Number)}};
 }
 async function Ca(a,n){const r=new Oa(a.url);t.info(`url: ${r.toJSON()}`);const s=r.pathname.split("/").filter(Boolean);t.info(`PATHs: ${s}`);const o=(n.headers?.["Content-Type"]??n.headers?.["content-type"])?.split(";")?.[0];t.info(`FORMAT: ${o}`);const c=za.Enhanced.Configs, l=localSettings($argument,c);
-let d={code:0,message:"0",data:{}};switch(o){case void 0:case"application/x-www-form-urlencoded":case"text/plain":default:case"application/x-mpegURL":case"application/x-mpegurl":case"application/vnd.apple.mpegurl":case"audio/mpegurl":case"text/xml":case"text/html":case"text/plist":case"application/xml":case"application/plist":case"application/x-plist":case"text/vtt":case"application/vtt":break;case"text/json":case"application/json":switch(d=JSON.parse(n.body??"{}"),r.hostname){case"www.bilibili.com":break;case"app.bilibili.com":case"app.biliapi.net":switch(r.pathname){case"/x/resource/show/tab/v2":{const e=i.get(d,"data",{});La.replace(e,l,c),i.set(d,"data",e)}break;case"/x/v2/account/mine":{const e=i.get(d,"data",{});d.code===0&&l.Mine.Switch&&Ba.replaceSections(e),i.set(d,"data",e)}break;case"/x/v2/account/mine/ipad":{const e=i.get(d,"data",{});d.code===0&&l.Mine.Switch&&Ba.replacePadSections(e,l.Mine.iPad),i.set(d,"data",e)}break;case"/x/v2/region/index":case"/x/v2/channel/region/list":l.Region?.Switch&&i.set(d,"data",Ua.replaceIndex(i.get(d,"data",[]),r.pathname,l.Region))}}n.body=JSON.stringify(d);break;case"application/protobuf":case"application/x-protobuf":case"application/vnd.google.protobuf":case"application/grpc":case"application/grpc+proto":case"application/octet-stream":{let s="Quantumult X"===e?new Uint8Array(n.bodyBytes??[]):n.body??new Uint8Array;switch(o){case"application/grpc":case"application/grpc+proto":switch(n.headers=function(e,i){t.log("☑️ Fix Headers");const a=String(e["User-Agent"]??e["user-agent"]??"");switch(!0){case a.startsWith("bili-universal/"):case a.includes("bili-universal/"):case a.startsWith("bili-hd2/"):case a.includes("bili-hd2/"):case a.startsWith("bili-overseas/"):case a.includes("bili-overseas/"):"1"===e["x-bili-moss-engine-type"]&&void 0===i["grpc-status"]&&(i["grpc-status"]??="0"),"1"===e["X-Bili-Moss-Engine-Type"]&&void 0===i["Grpc-Status"]&&(i["Grpc-Status"]??="0");break;case a.startsWith("bili-inter/"):case a.includes("bili-inter/"):"0"===i["grpc-status"]&&delete i["grpc-status"],"0"===i["Grpc-Status"]&&delete i["Grpc-Status"];break;case a.startsWith("bili-blue/"):case a.includes("bili-blue/"):void 0===i["grpc-status"]&&(i["grpc-status"]??="0"),void 0===i["Grpc-Status"]&&(i["Grpc-Status"]??="0")}return t.log("✅ Fix Headers"),i}(a.headers,n.headers),s=Ra.decode(s),r.hostname){case"grpc.biliapi.net":case"app.biliapi.net":case"app.bilibili.com":if("/bilibili.app.show.v1.Mixture/RegionList"===r.pathname)d=le.fromBinary(s),i.set(d,"contents",Ua.mergeLists(i.get(d,"contents",[]),c.RegionList)),i.set(d,"shortcut",{title:"自定义标签页",icons:Ua.buildShortcutIcons(l.Home.Tab,c.RegionList)}),s=le.toBinary(d)}s=Ra.encode(s)}n.body=s;break}}return n}
+let d={code:0,message:"0",data:{}};switch(o){case void 0:case"application/x-www-form-urlencoded":case"text/plain":default:case"application/x-mpegURL":case"application/x-mpegurl":case"application/vnd.apple.mpegurl":case"audio/mpegurl":case"text/xml":case"text/html":case"text/plist":case"application/xml":case"application/plist":case"application/x-plist":case"text/vtt":case"application/vtt":break;case"text/json":case"application/json":switch(d=JSON.parse(n.body??"{}"),r.hostname){case"www.bilibili.com":break;case"app.bilibili.com":case"app.biliapi.net":switch(r.pathname){case"/x/resource/show/tab/v2":{const e=i.get(d,"data",{});La.replace(e,l,c),i.set(d,"data",e)}break;case"/x/v2/account/mine":{const e=i.get(d,"data",{});d.code===0&&l.Mine.Switch&&Ba.replaceSections(e),i.set(d,"data",e)}break;case"/x/v2/account/mine/ipad":{const e=i.get(d,"data",{});d.code===0&&l.Mine.Switch&&Ba.replacePadSections(e,l.Mine.iPad),i.set(d,"data",e)}break;case"/x/v2/region/index":case"/x/v2/channel/region/list":i.set(d,"data",Ua.replaceIndex(i.get(d,"data",[]),r.pathname,l.Region))}}n.body=JSON.stringify(d);break;case"application/protobuf":case"application/x-protobuf":case"application/vnd.google.protobuf":case"application/grpc":case"application/grpc+proto":case"application/octet-stream":{let s="Quantumult X"===e?new Uint8Array(n.bodyBytes??[]):n.body??new Uint8Array;switch(o){case"application/grpc":case"application/grpc+proto":switch(n.headers=function(e,i){t.log("☑️ Fix Headers");const a=String(e["User-Agent"]??e["user-agent"]??"");switch(!0){case a.startsWith("bili-universal/"):case a.includes("bili-universal/"):case a.startsWith("bili-hd2/"):case a.includes("bili-hd2/"):case a.startsWith("bili-overseas/"):case a.includes("bili-overseas/"):"1"===e["x-bili-moss-engine-type"]&&void 0===i["grpc-status"]&&(i["grpc-status"]??="0"),"1"===e["X-Bili-Moss-Engine-Type"]&&void 0===i["Grpc-Status"]&&(i["Grpc-Status"]??="0");break;case a.startsWith("bili-inter/"):case a.includes("bili-inter/"):"0"===i["grpc-status"]&&delete i["grpc-status"],"0"===i["Grpc-Status"]&&delete i["Grpc-Status"];break;case a.startsWith("bili-blue/"):case a.includes("bili-blue/"):void 0===i["grpc-status"]&&(i["grpc-status"]??="0"),void 0===i["Grpc-Status"]&&(i["Grpc-Status"]??="0")}return t.log("✅ Fix Headers"),i}(a.headers,n.headers),s=Ra.decode(s),r.hostname){case"grpc.biliapi.net":case"app.biliapi.net":case"app.bilibili.com":if("/bilibili.app.show.v1.Mixture/RegionList"===r.pathname)d=le.fromBinary(s),i.set(d,"contents",Ua.mergeLists(i.get(d,"contents",[]),c.RegionList)),i.set(d,"shortcut",{title:"自定义标签页",icons:Ua.buildShortcutIcons(l.Home.Tab,c.RegionList)}),s=le.toBinary(d)}s=Ra.encode(s)}n.body=s;break}}return n}
 if (!$response) {
   try {
     const ids = de.fromBinary(Ra.decode($request.body ?? new Uint8Array())).uniqueId;
