@@ -35,11 +35,27 @@
     })(value);
     return changed;
   }
+  function clearShopBanner(value) {
+    let changed = false;
+    (function visit(node) {
+      if (!node || typeof node !== 'object') return;
+      if (Array.isArray(node)) {
+        for (let i = node.length - 1; i >= 0; i--) {
+          const item = node[i];
+          if (item && typeof item === 'object' && (item.componentKey === 'super-displace-banner' || item.componentName === 'tbshopmod-super-displace-banner')) { node.splice(i, 1); changed = true; }
+          else visit(item);
+        }
+        return;
+      }
+      Object.keys(node).forEach(function (key) { visit(node[key]); });
+    })(value);
+    return changed;
+  }
   function transform(body) {
     if (typeof body !== 'string' || !body) return null;
     try {
       const data = JSON.parse(body);
-      const changed = (reviewEnabled() && clearReviewCount(data)) | clearHcLabel(data);
+      const changed = (reviewEnabled() && clearReviewCount(data)) | clearHcLabel(data) | clearShopBanner(data);
       return changed ? JSON.stringify(data) : null;
     } catch (_) {}
     if (!/^id:|(?:\r?\n)event:/.test(body)) return null;
