@@ -27,7 +27,8 @@ Bottom = input,"home,dynamic,mall,mine",tag=「底部」导航栏按钮
 Mine.Switch = switch,true,tag=「我的」精简页面
 
 [Rewrite]
-response if ${url} ~= /^https:\/\/(grpc|app)\.bili(?:bili\.com|api\.net)\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynTab$/ && ${Dynamic.VideoOnly} == true then X\/\/app\.bili(?:bili\.com|api\.(?:net|com))\/x\/v2\/search\/default\/words(?:\?|$)/i then response.json.jq(".data = null")
+response if ${url} ~= /^https:\/\/(grpc|app)\.bili(?:bili\.com|api\.net)\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynTab$/ && ${Dynamic.VideoOnly} == true then response.body.mock("text", "AAAAADkKNwoG5YWz5rOoEiRiaWxpYmlsaTovL2ZvbGxvd2luZy9pbmRleC8yNjg0MzU0NTVAAVIFdmlkZW8=", 200, true) | response.header.set("Content-Type", "application/grpc") | response.header.set("grpc-status", "0")
+response if ${url} ~= /^https?:\/\/app\.bili(?:bili\.com|api\.(?:net|com))\/x\/v2\/search\/default\/words(?:\?|$)/i then response.json.jq(".data = null")
 response if ${url} ~= /^https?:\/\/app\.bili(?:bili\.com|api\.(?:net|com))\/x\/v2\/search\/square(?:\?|$)/i then response.json.jq(".data = []")
 request if ${url} ~= /^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.dynamic\.v1\.Dynamic\/DynRed(?:\?|$)/i then reject_dict(200)
 response if ${url} ~= /^https?:\/\/(grpc\.biliapi\.net|app\.biliapi\.net|app\.bilibili\.com|app\.biliapi\.com)\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$/ then response.body.mock("text", "AAAAAAA=", 200, true) | response.header.set("Content-Type", "application/grpc") | response.header.set("grpc-status", "0")
