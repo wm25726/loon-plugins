@@ -42,12 +42,13 @@
       if (Array.isArray(node)) {
         for (let i = node.length - 1; i >= 0; i--) {
           const item = node[i];
-          if (item && typeof item === 'object' && (item.componentKey === 'super-displace-banner' || item.componentName === 'tbshopmod-super-displace-banner')) { node.splice(i, 1); changed = true; }
+          if (item && typeof item === 'object' && (item.componentKey === 'super-displace-banner' || item.componentName === 'tbshopmod-super-displace-banner' || item.name === 'tb_shop_header_black_gold_bar_25')) { node.splice(i, 1); changed = true; }
           else visit(item);
         }
         return;
       }
       if (node.tagVO && Array.isArray(node.tagVO.tagList) && node.tagVO.tagList.length) { node.tagVO.tagList = []; changed = true; }
+      if (node.endorseModuleVO) { delete node.endorseModuleVO; changed = true; }
       Object.keys(node).forEach(function (key) { visit(node[key]); });
     })(value);
     return changed;
