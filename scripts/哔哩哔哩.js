@@ -294,6 +294,7 @@ function __stripViewTag(msg){
   return changed?__pbJoin(out):null;
 }
 function __finishView(response){
+  console.log('[tag] finishView',typeof (response&&response.body),response&&response.body&&response.body.length);
   try{
     let body=response&&(response.bodyBytes||response.body);
     if(body instanceof ArrayBuffer)body=new Uint8Array(body);
