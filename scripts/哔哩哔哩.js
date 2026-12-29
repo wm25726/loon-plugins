@@ -275,17 +275,19 @@ function __pbWrap(f,payload){const head=[];let k=f*8+2;while(k>=128){head.push(k
 let l=payload.length;while(l>=128){head.push(l%128+128);l=Math.floor(l/128)}head.push(l);
 return __pbJoin([new Uint8Array(head),payload])}
 function __stripViewTag(msg){
-  const top=__pbFields(msg);let changed=false;
-  const out=top.map(t=>{
+  let changed=false;
+  const isTag=m=>{try{const mf=__pbFields(m.v);const r=mf[0]?.f===1&&mf[0]?.w===0&&mf[0]?.v===37&&mf.some(x=>x.f===28);
+    if(r)changed=true;return r}catch(_){return false}};
+  const out=__pbFields(msg).map(t=>{
     if(t.f!==5||t.w!==2)return t.raw;
     const tab=__pbFields(t.v).map(a=>{
       if(a.f!==1||a.w!==2)return a.raw;
-      const inner=__pbFields(a.v).filter(m=>{
-        if(m.f!==2||m.w!==2)return true;
-        try{const mf=__pbFields(m.v);const isTag=mf[0]?.f===1&&mf[0]?.w===0&&mf[0]?.v===37&&mf.some(x=>x.f===28);
-          if(isTag)changed=true;return !isTag}catch(_){return true}
+      const inner=__pbFields(a.v).map(b=>{
+        if(b.f!==2||b.w!==2)return b.raw;
+        const mods=__pbFields(b.v).filter(m=>!(m.f===2&&m.w===2&&isTag(m)));
+        return __pbWrap(2,__pbJoin(mods.map(x=>x.raw)));
       });
-      return __pbWrap(1,__pbJoin(inner.map(x=>x.raw)));
+      return __pbWrap(1,__pbJoin(inner));
     });
     return __pbWrap(5,__pbJoin(tab));
   });
