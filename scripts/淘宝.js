@@ -47,6 +47,7 @@
         }
         return;
       }
+      if (node.tagVO && Array.isArray(node.tagVO.tagList) && node.tagVO.tagList.length) { node.tagVO.tagList = []; changed = true; }
       Object.keys(node).forEach(function (key) { visit(node[key]); });
     })(value);
     return changed;
