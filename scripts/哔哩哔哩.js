@@ -23,11 +23,9 @@ const __defaults = {
   "Reply.CommercialLinks": false,
   "Reply.SubjectDescriptionCommercial": false,
   "Home.Switch": true,
-  "Home.Tab_default": "2037",
   "Home.Top_left": "mine",
   "Home.Top": "messages",
   "Bottom": "home,dynamic,mall,mine",
-  "Region.Switch": true,
   "Mine.Switch": true
 };
 const __keys = Object.keys(__defaults);
