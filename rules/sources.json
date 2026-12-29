@@ -1,0 +1,129 @@
+[
+  {
+    "tag": "adrules.list",
+    "url": "https://adrules.top/adrules.list",
+    "policy": "REJECT",
+    "count": 233485,
+    "file": "AdRules",
+    "direct": true
+  },
+  {
+    "tag": "PCDN",
+    "url": "https://loon.103516.xyz/Rule/PCDN.lsr",
+    "policy": "REJECT",
+    "count": 37,
+    "file": "Block"
+  },
+  {
+    "tag": "AWAvenueAdsRule",
+    "url": "https://loon.103516.xyz/Rule/AWAvenueAdsRule.lsr",
+    "policy": "REJECT",
+    "count": 997,
+    "file": "Block"
+  },
+  {
+    "tag": "Media-Direct",
+    "url": "https://loon.103516.xyz/Rule/Media-Direct.lsr",
+    "policy": "DIRECT",
+    "count": 389,
+    "file": "Media-Apple"
+  },
+  {
+    "tag": "Apple",
+    "url": "https://loon.103516.xyz/Rule/Apple.lsr",
+    "policy": "DIRECT",
+    "count": 98,
+    "file": "Media-Apple"
+  },
+  {
+    "tag": "AI",
+    "url": "https://loon.103516.xyz/Rule/AI.lsr",
+    "policy": "AI",
+    "count": 279,
+    "file": "AI"
+  },
+  {
+    "tag": "GitHub",
+    "url": "https://rule.kelee.one/Loon/GitHub.lsr",
+    "policy": "GitHub",
+    "count": 31,
+    "file": "GitHub"
+  },
+  {
+    "tag": "Microsoft",
+    "url": "https://rule.kelee.one/Loon/Microsoft.lsr",
+    "policy": "Microsoft",
+    "count": 711,
+    "file": "Microsoft"
+  },
+  {
+    "tag": "Google",
+    "url": "https://rule.kelee.one/Loon/Google.lsr",
+    "policy": "Google",
+    "count": 711,
+    "file": "Google"
+  },
+  {
+    "tag": "Instagram",
+    "url": "https://rule.kelee.one/Loon/Instagram.lsr",
+    "policy": "Instagram",
+    "count": 4,
+    "file": "Instagram"
+  },
+  {
+    "tag": "X",
+    "url": "https://rule.kelee.one/Loon/Twitter.lsr",
+    "policy": "X",
+    "count": 33,
+    "file": "X"
+  },
+  {
+    "tag": "Telegram",
+    "url": "https://rule.kelee.one/Loon/Telegram.lsr",
+    "policy": "Telegram",
+    "count": 40,
+    "file": "Telegram"
+  },
+  {
+    "tag": "YouTube",
+    "url": "https://rule.kelee.one/Loon/YouTube.lsr",
+    "policy": "YouTube",
+    "count": 193,
+    "file": "YouTube"
+  },
+  {
+    "tag": "Netflix",
+    "url": "https://rule.kelee.one/Loon/Netflix.lsr",
+    "policy": "Netflix",
+    "count": 1157,
+    "file": "Netflix"
+  },
+  {
+    "tag": "Global",
+    "url": "https://rule.kelee.one/Loon/Global.lsr",
+    "policy": "United States",
+    "count": 36014,
+    "file": "Global"
+  },
+  {
+    "tag": "ChinaMax",
+    "url": "https://rule.kelee.one/Loon/ChinaMax.lsr",
+    "policy": "DIRECT",
+    "count": 123113,
+    "file": "China"
+  },
+  {
+    "tag": "LAN",
+    "url": "https://kelee.one/Tool/Loon/Lsr/LAN_SPLITTER.lsr",
+    "policy": "DIRECT",
+    "count": 9,
+    "file": "China"
+  },
+  {
+    "tag": "CN REGION",
+    "url": "https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr",
+    "policy": "DIRECT",
+    "count": 1,
+    "file": "China"
+  }
+]

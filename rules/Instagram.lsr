@@ -1,0 +1,6 @@
+# Sources: https://rule.kelee.one/Loon/Instagram.lsr
+# Attribution: https://github.com/wm25726/loon-plugins/tree/main/rules
+DOMAIN-SUFFIX,instagr.am
+DOMAIN-SUFFIX,cdninstagram.com
+DOMAIN-SUFFIX,instagram.com
+DOMAIN-KEYWORD,instagram
