@@ -23,9 +23,11 @@ const __defaults = {
   "Reply.CommercialLinks": false,
   "Reply.SubjectDescriptionCommercial": false,
   "Home.Switch": true,
+  "Home.Tab_default": "2037",
   "Home.Top_left": "mine",
   "Home.Top": "messages",
   "Bottom": "home,dynamic,mall,mine",
+  "Region.Switch": true,
   "Mine.Switch": true
 };
 const __keys = Object.keys(__defaults);
@@ -259,7 +261,7 @@ function __selfJSON(path, obj, options) {
     {
       const vip = data.modular_vip_section;
       if (vip && typeof vip === 'object') {
-        for (const [key, field] of [['title','text'],['subtitle','text'],['button','text'],['background','image'],['logo','light_icon'],['logo','dark_icon']]) {
+        for (const [key, field] of [['title','text'],['subtitle','text'],['button','text'],['background','image'],['logo','light_icon'],['logo','night_icon']]) {
           if (!vip[key] || typeof vip[key] !== 'object') vip[key] = {};
           vip[key][field] = '';
         }
