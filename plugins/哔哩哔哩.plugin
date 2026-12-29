@@ -15,7 +15,7 @@ hideTopTabs = switch,true,type=boolean,tag=「首页」只保留推荐分区
 hideTopSearch = switch,true,type=boolean,tag=「首页」隐藏搜索按钮
 hiddenCards = input,"直播,纪录片,电视剧,短剧,综艺",type=string,tag=「首页」屏蔽卡片
 Feed.Activity = switch,false,tag=「推荐」去除“活动大图”
-Dynamic.VideoOnly = switch,true,tag=「动态」只保留视频页
+Dynamic.VideoOnly = switch,true,tag=「动态」去除全部标签页
 Dynamic.MostVisited = switch,false,tag=「动态」去除“最常访问”
 Dynamic.PersonalAdCard = switch,false,tag=「动态」去除个人流广告卡片
 DM.Airborne = switch,false,tag=「弹幕」空降助手
