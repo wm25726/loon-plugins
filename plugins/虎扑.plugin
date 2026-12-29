@@ -1,0 +1,37 @@
+#!name = 虎扑
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a1/c1/ff/a1c1ffa0-6bc6-436a-a9ba-ac7d0a5243a2/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.jpg
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-29
+#!homepage = https://github.com/dxt1122/loon-plugins
+#!desc = 去除开屏横幅；去除首页热榜、你玩过的、红点、热议标签、评分榜；去除搜索热词；去除底栏发帖、专区、评分；去除我的消息、评分记录、关注浏览模块、会员信息。
+
+
+[Argument]
+hideHot = switch,true,type=boolean,tag=「首页」隐藏热榜
+hidePlayed = switch,true,type=boolean,tag=「首页」隐藏你玩过的
+hidePost = switch,true,type=boolean,tag=「底栏」隐藏发帖
+hideSection = switch,true,type=boolean,tag=「底栏」隐藏专区
+hideRating = switch,true,type=boolean,tag=「底栏」隐藏评分
+hideMineMessage = switch,true,type=boolean,tag=「我的」隐藏消息评分关注模块
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/reddot\/v1\/app\/getReddot/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/(bbsallapi\/tag\/v1\/heatTag|bbsrankapi\/v1\/rating\/list)/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/search\/v2\/(hintkeylist|hotkeylist)/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/goblin\.hupu\.com\/\d\/\d\.\d\.\d+\/interfaceAd\/getOther\/v\d/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/goblin\.hupu\.com\/\d\/\d\.\d\.\d+\/interfaceAd\/getOther\/batch/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/fairy\.mobileapi\.hupu\.com\/gallery\/getmod2/i then reject(200)
+request if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/3\/8\.0\.86\/bplcommentapi\/bpl\/score_tab\/groups/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/3\/8\.0\.86\/bplapi\/banner\/getLocationBanners/i then reject_dict(200)
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/3\/.*\/bplapi\/device\/v1\/init.*/i && ${hideHot} == true then response.json.jq("if (.result.clientLevelOneNavV2 | type) == \"array\" then .result.clientLevelOneNavV2 |= map(select(if type == \"object\" then .name != \"热榜\" else true end)) else . end")
+response if ${url} ~= /bbsallapi\/lego\/data/i && ${hideMineMessage} == true then response.json.jq("del(.data.cards[]? | select(.code? == \"infobox\" or .code? == \"multiIcon\" or .code? == \"userScore\" or .code? == \"grids\"))")
+
+[Script]
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/3\/[^\/?]+\/buffer\/hotList(?:\?|$)/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js", {${hidePlayed}}) with tag="首页热榜横幅与你玩过的", requires_body=true
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/3\/8\.1\.9\/bplapi\/device\/v1\/nav\/getBottomNav.*/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js", {${hidePost}, ${hideSection}, ${hideRating}}) with tag="底栏精简", requires_body=true
+response if ${url} ~= /^https:\/\/fairy\.mobileapi\.hupu\.com\/mang\/preview\/banners/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js") with tag="开屏横幅", requires_body=true
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js") with tag="我的会员信息", requires_body=true
+
+[Mitm]
+hostname = games.mobileapi.hupu.com, bbs.mobileapi.hupu.com, fairy.mobileapi.hupu.com, goblin.hupu.com
+

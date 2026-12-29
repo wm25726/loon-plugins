@@ -1,0 +1,13 @@
+#!name = 浙江预约挂号
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/60/e9/fd/60e9fd9b-05fc-95c3-2308-5ab091e6d2e6/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/100x100bb.jpg
+#!desc = 去除开屏推广；去除首页弹窗。
+#!homepage = https://github.com/dxt1122/loon-plugins
+#!loon_version = 3.5.1(978)
+#!date = 2026-12-29
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/zjjk\.zj12580\.cn\/client-api\/opt\/getPopUpWindow(?:\?|$)/ && ${request.method} == "POST" && ${request.header['version']} == "7.7.3" then reject(204)
+request if ${url} ~= /^https:\/\/zjjk\.zj12580\.cn\/client-api\/opt\/site\/queryShowSiteInfo$/ && ${request.method} == "POST" && ${request.header['version']} == "7.7.3" && ${request.header['Content-Length']} == "88" && ${request.header['x-req-encrypt']} == "1" then reject(204)
+
+[Mitm]
+hostname = zjjk.zj12580.cn

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "京东",
+    "file": "京东.plugin",
+    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E4%BA%AC%E4%B8%9C.plugin",
+    "sha256": "452ffdc790f384bbc383f29493944c16700122a332bc54f5c8d022890dac13b1"
+  },
+  {
+    "name": "小红书",
+    "file": "小红书.plugin",
+    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E5%B0%8F%E7%BA%A2%E4%B9%A6.plugin",
+    "sha256": "0ee4ef422df3888958b7d717dfd248505a9bd3ea3ef34ca695693e4d6c060003"
+  },
+  {
+    "name": "微博轻享版",
+    "file": "微博轻享版.plugin",
+    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E5%BE%AE%E5%8D%9A%E8%BD%BB%E4%BA%AB%E7%89%88.plugin",
+    "sha256": "7ed4b547de76205aba42446d33e3d5340ff26e2a5b94d72ef283fdc78d43b8ce"
+  },
+  {
+    "name": "淘宝",
+    "file": "淘宝.plugin",
+    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E6%B7%98%E5%AE%9D.plugin",
+    "sha256": "af64ccf3e37253be1efe5fd31025321191c133a9c6f0026ebfa3817235e250ff"
+  },
+  {
+    "name": "盒马",
+    "file": "盒马.lpx",
+    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E7%9B%92%E9%A9%AC.lpx",
+    "sha256": "a48d96e42b1b31be21fcd21f347b00658a6a137386ad81f3b614444539821bca"
+  },
+  {
+    "name": "美团",
+    "file": "美团.plugin",
+    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E7%BE%8E%E5%9B%A2.plugin",
+    "sha256": "e175aaf6d6d1f7c630a83d22e6a99c5f8e9f6d9f1e038e2588d7ba61b571df97"
+  },
+  {
+    "name": "虎扑",
+    "file": "虎扑.plugin",
+    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E8%99%8E%E6%89%91.plugin",
+    "sha256": "8b707c84528e2abf14d25c1a6a52d8f2b5861348104a64b573f29238badd1dba"
+  },
+  {
+    "name": "高德地图",
+    "file": "高德地图.lpx",
+    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE.lpx",
+    "sha256": "fae03f56b01be3106a5a60242eeb62fdb7a1d7dfaa0a25d2b4584d21bf3f437e"
+  },
+  {
+    "name": "YY语音",
+    "file": "YY语音.plugin",
+    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/YY%E8%AF%AD%E9%9F%B3.plugin",
+    "sha256": "065dfd19a9578fbf4cc2abfd3177521b7d5481e2d866b1d6c884126bfd6f43e1"
+  },
+  {
+    "name": "网上国网",
+    "file": "网上国网.plugin",
+    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E7%BD%91%E4%B8%8A%E5%9B%BD%E7%BD%91.plugin",
+    "sha256": "20d7c60f9a6d4c141d812bbc099408576e3cead2ad20d3fa98f89d680be0845f"
+  },
+  {
+    "name": "浙江预约挂号",
+    "file": "浙江预约挂号.plugin",
+    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E6%B5%99%E6%B1%9F%E9%A2%84%E7%BA%A6%E6%8C%82%E5%8F%B7.plugin",
+    "sha256": "8d35822facda0e722369acf772a1ae05c07ffb7f1da5ebf44884a1efb8452e40"
+  }
+]

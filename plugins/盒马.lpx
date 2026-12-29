@@ -1,0 +1,102 @@
+#!name=盒马
+#!tag=去广告
+#!system=
+#!system_version=
+#!loon_version=3.5.1(978)
+#!homepage=https://github.com/dxt1122/loon-plugins
+#!desc = 去除开屏与营销弹窗；去除首页分类、频道页推广、瀑布流广告卡/视频/热卖榜横条、配送范围外轮播、门店列表；去除搜索 AI问一问、试试搜这些、热卖横幅、为你推荐、发现与热搜；去除商品搭配推荐、为你推荐；去除购物车全国配、推荐流；去除我的多余板块、常用工具栏、评价横幅、待评价和消息角标、推荐流；去除底栏多余入口与分类。
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MrHema.png
+#!date=2026-12-29
+
+
+[Argument]
+hide_shop_list=switch,true,tag=「首页」隐藏默认门店列表
+clean_home_sections=switch,true,tag=「首页」隐藏分类
+hide_new_channel_feed=switch,true,tag=「首页」隐藏瀑布流
+hide_cart_national=switch,true,tag=「购物车」隐藏全国配
+clean_mine=switch,true,tag=「我的」隐藏多余板块
+mine_hide_toolbar=switch,true,tag=「我的」隐藏常用工具栏
+clean_bottom=switch,true,tag=「底栏」隐藏多余入口与分类
+
+[Rewrite]
+# 开屏广告、新用户营销弹窗、首页二楼、底部新人券推广横幅、主题、卡券投放、探店频道、前置页面
+request if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage\//i then reject_dict(200)
+
+# 首页 - 不在配送范围页轮播图
+request if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.sg\.queryinnerpage\//i then reject_dict(200)
+
+# 首页 - 默认门店列表
+request if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.lbs\.address\.getshopinfolist\//i && ${hide_shop_list} == true then reject_dict(200)
+
+# 首页 - 信息流 - 板块区 // 匹配data.pageType=1的响应体；attachPage为频道入口（今日疯抢卡片），一并清空
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.queryindexpage\//i && ${clean_home_sections} == true then response.json.jq("if .data.pageType == \"1\" then (.data.scenes = []) | (if (.data.attachPage.scenes | type) == \"array\" then .data.attachPage.scenes = [] else . end) else . end")
+
+# 首页 - 信息流 - 轮播卡片 // 匹配data.pageType=5的响应体；删商品视频字段，卡片只显示静态图
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querytabfeedstream\//i then response.json.jq("if .data.pageType == \"5\" then .data.scenes |= map(select(.sceneType == \"100028\") | del(.content[]?.resources[]?.videoStruct, .content[]?.resources[]?.videoInfo, .content[]?.resources[]?.itemVideoUrl, .content[]?.resources[]?.interactiveGameTags.themeBarInfo, .content[]?.resources[]?.itemThemeInfo)) else . end")
+
+# 探店频道 // 匹配data.pageType=216的响应体
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querychannelpage\//i then response.json.jq("if .data.pageType == \"216\" then .data.scenes |= map(select(.bizCode == \"shop_walk_top_picture\" or .bizCode == \"shop_walk_shop_util\" or .bizCode == \"shop_walk_bistro\")) else . end")
+
+# 搜索 - 搜索发现、热搜
+request if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysearchpage\//i then reject_dict(200)
+
+# 搜索 - 填充词
+request if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.sg\.querysinglescene\//i then reject_dict(200)
+
+# 搜索 - AI问一问入口（实验开关ai_ask）
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.smart\.ext\.recommend\.batch\//i then response.json.jq("def p: if type == \"array\" then map(p) elif type == \"object\" then (if (.ai_ask | type) == \"object\" then .ai_ask.value = \"false\" else . end) | with_entries(.value |= p) else . end; p")
+
+
+# 商品 - 评价 - 搭配推荐
+request if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.melon\.collocation\//i then reject_dict(200)
+
+# 商品 - 为你推荐
+request if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.fc\.recommend\.feedscommondservice\//i then reject_dict(200)
+
+# 我的页面
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querymypage\//i && ${clean_mine} == true then response.json.jq(".data.scenes |= map(select(.sceneType | IN(\"400029\", \"400005\", \"400010\", \"400002\", \"400004\", \"400015\")))")
+
+# 底栏精简
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/(mtop\.wdk\.lbs\.location\.shopdecideapi\.decideformain|mtop\.wdk\.lbs\.location\.shopdecideapi\.decidebygeocode)\//i && ${clean_bottom} == true then response.json.jq(".data.groupList |= map(.ext.tabConfig |= (.normalTabList = (.normalTabList | map(select(.code as $c | [\"HOME\", \"CART\", \"MY\"] | any(. == $c)))) | .normalTabListB = (.normalTabListB | map(select(.code as $c | [\"HOME\", \"CART\", \"MY\"] | any(. == $c))))))")
+
+
+# 隐藏购物车及我的推荐流
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querytabfeedstream\//i then response.json.jq("if ((.data.pageName // \"\" | tostring | test(\"购物车\")) and (.data.scenes | type) == \"array\") then .data.scenes = [] else . end")
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querytabfeedstream\//i then response.json.jq("if ((.data.pageName // \"\" | tostring | test(\"我的\")) and (.data.scenes | type) == \"array\") then .data.scenes = [] else . end")
+
+# 隐藏配送范围外轮播图
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querynoshopbanner\//i then response.json.jq("if (.data.model.banners | type) == \"array\" then .data.model.banners = [] | .data.empty = \"true\" | .data.successAndHasData = \"false\" else . end")
+
+# 隐藏新版瀑布流
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querychannelfeedstream\//i && ${hide_new_channel_feed} == true then response.json.jq("if (.data.scenes | type) == \"array\" then .data.scenes = [] else . end")
+
+
+# 我的隐藏常用工具栏
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querymypage\//i && ${mine_hide_toolbar} == true then response.json.jq("def p($d): if $d > 10 then . elif type == \"array\" then map(select(if type == \"object\" then ((.title // \"\" | tostring | contains(\"常用工具栏\")) | not) else true end)) | map(p($d+1)) elif type == \"object\" then with_entries(.value |= p($d+1)) else . end; p(0)")
+
+
+# 仅补充新版首页，pageType=216仍由原探店规则处理
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querychannelpage\//i then response.json.jq("if (.data.pageType | tostring) != \"216\" then (def p($d): if $d > 10 then . elif type == \"array\" then map(select(if type == \"object\" then (((.title // \"\" | tostring | test(\"新人商品2023|新人三单券2023|搜索底纹|文字搜索发现|搜索热榜|互动专区1|三排圈|一拖四|广告|推广|双12|今日疯抢|轻松下厨房\")) or (.bizCode == \"bottom_feed_stream\" and any(.content[]?; (.feedStreamType // \"\" | tostring | contains(\"3\"))))) | not) else true end)) | map(p($d+1)) elif type == \"object\" then with_entries(.value |= p($d+1)) else . end; p(0)) else . end")
+
+# 仅处理盒马购物车数据；空标题栏同步从布局结构移除。
+response if ${url} ~= /^https:\/\/trade-acs\.m\.taobao\.com\/gw\/mtop\.trade\.(?:query|update)\.bag\//i && ${hide_cart_national} == true then response.json.jq("if (.api | IN(\"mtop.trade.query.bag\",\"mtop.trade.update.bag\")) and (.data.global.controlParas.hema | tostring) == \"1\" and (.data.data | type) == \"object\" then .data.data |= with_entries(if .value.tag == \"hemaTabCard\" and (.value.fields.tabs | type) == \"array\" then .value.fields.tabs |= map(select(.filterItem != \"nationalDelivery\" and .cartScene != \"cartFilter#nationalDelivery\" and .title != \"全国配\")) else . end) | [.data.data | to_entries[] | select(.value.tag == \"hemaTabCard\" and (.value.fields.tabs | type) == \"array\" and (.value.fields.tabs | length) == 0) | .key] as $empty | if ($empty | length) > 0 then ($empty + [.data.data | to_entries[] | select(.value.tag == \"hemaTabCardTips\") | .key]) as $drop | .data.data |= with_entries(select(.key as $k | $drop | index($k) | not)) | if (.data.hierarchy.structure | type) == \"object\" then .data.hierarchy.structure |= with_entries(select(.key as $k | $drop | index($k) | not) | .value |= (if type == \"array\" then map(select(. as $v | $drop | index($v) | not)) else . end)) else . end else . end else . end")
+
+# 仅清空订单模块的评价推广横幅列表。
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querymypage\//i then response.json.jq("if (.data.scenes | type) == \"array\" then .data.scenes |= map(if (.content | type) == \"array\" then .content |= map(if .resourceSchemaCode == \"myPageInfo\" and (.resources | type) == \"array\" then .resources |= map(if (.ratePublishTips | type) == \"array\" then .ratePublishTips = [] else . end) else . end) else . end) else . end")
+
+# 我的 - 待评价角标（statusCntMap的115为待评价计数）
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querymypage\//i then response.json.jq("def p: if type == \"array\" then map(p) elif type == \"object\" then (if (.statusCntMap | type) == \"object\" then del(.statusCntMap.\"115\") else . end) | with_entries(.value |= p) else . end; p")
+
+# 我的 - 消息红点（未读数清零）
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.iseeku\.message\.querymessagecountbyuserid\//i then response.json.jq("def p: if type == \"array\" then map(p) elif type == \"object\" then (if has(\"unreadMsgCnt\") then .unreadMsgCnt = \"0\" else . end) | with_entries(.value |= p) else . end; p")
+
+# 搜索隐藏试试搜这些
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.search\.item\//i then response.json.jq(".data.module.dataList |= map(select((.service.serviceType // \"\" | tostring) != \"10\"))")
+# 搜索隐藏热卖横幅
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.search\.item\//i then response.json.jq(".data.module.dataList[] |= del(.service.themeBar, .service.themeBarInfo, .service.interactiveGameTags.themeBarInfo, .service.itemThemeInfo)")
+
+# 搜索隐藏为你推荐（结果看完后接的推荐流）
+response if ${url} ~= /^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.search\.item\//i then response.json.jq("if (.data.module.trackParams.spmUrl // \"\" | tostring | test(\"recom_search\")) then (.data.module.dataList = [] | .data.module.hasMorePage = \"0\") else . end")
+
+[MitM]
+hostname=acs-m.freshippo.com, trade-acs.m.taobao.com

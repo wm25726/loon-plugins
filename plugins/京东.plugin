@@ -1,0 +1,79 @@
+#!name = 京东
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png
+#!loon_version = 3.5.1(978)
+#!date = 2026-12-29
+#!homepage = https://github.com/dxt1122/loon-plugins
+#!desc = 去除首页顶栏多余频道（可保留特价/新品）、弹窗、角标和秒送搜索热榜；去除我的钱包（可保留）；去除商品页 AI 使用说明、直播入口；去除购物车、消息、活动页推广。
+
+[Argument]
+top_keep_tejia = switch,true,tag=「首页」保留顶栏特价
+top_keep_new = switch,false,tag=「首页」保留顶栏新品
+keep_wallet = switch,false,tag=「我的」保留钱包
+hideProductAIInstructions = switch,true,tag=「商品页」隐藏 AI 使用说明
+hideProductLiveEntry = switch,true,tag=「商品页」隐藏直播入口
+
+[Rule]
+AND,((DOMAIN,api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,beta-api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jd.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jddj.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buyimg.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buy.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,3.cn),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jdcloud.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+DOMAIN,dns.jd.com,REJECT-NO-DROP
+DOMAIN,httpdns.jdcloud.com,REJECT-NO-DROP
+IP-CIDR,101.124.19.122/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,103.224.222.208/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,106.39.206.21/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,106.39.206.25/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,106.39.206.70/32,REJECT-NO-DROP,no-resolve
+IP-CIDR6,2402:db40:5100:1011::5/128,REJECT-NO-DROP,no-resolve
+URL-REGEX,^https?:\/\/dns\.jd\.com\/,REJECT-NO-DROP
+DOMAIN-SUFFIX,jddebug.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,jzt.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,img-x.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,c-nfa.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,cm.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,ad.3.cn,REJECT-NO-DROP
+DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,bdsp-x.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,dsp-x.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,jd.c-ptsp.com.cn,REJECT-NO-DROP
+DOMAIN-SUFFIX,janapi.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,jd.com,DIRECT
+DOMAIN-SUFFIX,jddj.com,DIRECT
+DOMAIN-SUFFIX,360buyimg.com,DIRECT
+DOMAIN-SUFFIX,360buy.com,DIRECT
+DOMAIN-SUFFIX,3.cn,DIRECT
+DOMAIN-SUFFIX,jdpay.com,DIRECT
+DOMAIN-SUFFIX,300hu.com,DIRECT
+DOMAIN-SUFFIX,healthjd.com,DIRECT
+DOMAIN-SUFFIX,jkcsjd.com,DIRECT
+DOMAIN-SUFFIX,jingxi.com,DIRECT
+
+[Rewrite]
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del available-dictionary Available-Dictionary
+^https?:\/\/pro\.m\.jd\.com\/mall\/active\/3LdUeBmbQLYm1FK7rnv7E2tLuNLS\/ reject-200
+^https?:\/\/storage\.360buyimg\.com\/jdpure\/blank\.png reject-img
+^https?:\/\/storage\.jd\.com\/appcms\/\d+homeLabel\w*\.json reject-dict
+^https?:\/\/storage\.360buyimg\.com\/appcartsoa\/(?:client\/cart_egg_entry|datataro)\.json reject-dict
+^https?:\/\/sh\.jd\.com\/j\/ reject-dict
+^https?:\/\/ccc-x\.jd\.com\/dsp\/ reject-dict
+^https?:\/\/(?:mars\.jd\.com\/log\/|uranus\.jd\.com\/log\/|saturn\.jd\.com\/log\/|perf(?:-lite)?\.m\.jd\.com\/app_monitor\/|ex\.m\.jd\.com\/exception_monitor\/|cactus\.jd\.com\/behavior_report|h5speed\.m\.jd\.com\/(?:v\d+|event)\/|cltm\.jd\.com\/event\/|anti-sdk-report\.m\.jd\.com\/|dsap\.jd\.com\/api\/v\d+\/websdk\/report|mllog\.jd\.com\/|policy\.jd\.com\/m\/log\/|sgm-w\.jd\.com\/h5|talos-transfer\.jd\.com\/upload) reject-dict
+response if ${hideProductAIInstructions} == true && ${url} ~= /^https:\/\/api\.m\.jd\.com\/(?:client\.action|api)?\?(?:[^&]*&)*functionId=wareBusiness(?:&|$)/i && ${response.status} == 200 then response.json.jq("if (.floors? | type) == \"array\" then .floors |= map(if (.mId? == \"bpMainImage\") and ((try .data.markerCollect.paperBook catch null | type) == \"object\") and ((.data.markerCollect.paperBook.canReadUrl? // \"\" | tostring) | test(\"/02760f605a791174[.]png([?]|$)\")) then del(.data.markerCollect.paperBook) else . end) else . end | ([paths | select(.[-1] == \"BottomTipBar\")][0] // null) as $tip | if $tip == null then . else delpaths([$tip]) end")
+response if ${hideProductLiveEntry} == true && ${url} ~= /^https:\/\/api\.m\.jd\.com\/(?:client\.action|api)?\?(?:[^&]*&)*functionId=wareBusiness(?:&|$)/i && ${response.status} == 200 then response.json.jq("if (.floors? | type) == \"array\" then .floors |= map(if (.mId? == \"bpMasterdata\") and ((.data? | type) == \"object\") then del(.data.liveInfo) else . end) else . end | if (try .shareData.statusInfo catch null | type) == \"object\" then if (.shareData.statusInfo | has(\"livewindow\")) then .shareData.statusInfo.livewindow = false else . end else . end | ([paths | select(.[-1] == \"BottomTipBar\")][0] // null) as $tip | if $tip == null then . else delpaths([$tip]) end")
+
+[Script]
+http-request ^https?:\/\/pro\.m\.jd\.com\/jdpure\/ script-path=https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/%E4%BA%AC%E4%B8%9C.js, requires-body=false, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东去广告设置页
+http-request ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo)(?:&|$) script-path=https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/%E4%BA%AC%E4%B8%9C.js, requires-body=false, timeout=8, tag=京东弹窗与角标本地秒空
+http-request ^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) script-path=https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/%E4%BA%AC%E4%B8%9C.js, requires-body=false, timeout=8, tag=京东秒送搜索热榜秒空
+http-response ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$) script-path=https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/%E4%BA%AC%E4%B8%9C.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东核心页面净化
+http-response ^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/ script-path=https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/%E4%BA%AC%E4%B8%9C.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东活动页净化
+
+[Host]
+*.jddebug.com = 0.0.0.0
+
+[Mitm]
+hostname = api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com
+

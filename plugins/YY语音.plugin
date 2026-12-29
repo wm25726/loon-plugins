@@ -1,0 +1,24 @@
+#!name = YY语音
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/98/fa/ca/98faca83-00e0-864c-e278-47ae1400d24a/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/100x100bb.jpg
+#!loon_version = 3.5.1(978)
+#!date = 2026-12-29
+#!homepage = https://github.com/dxt1122/loon-plugins
+#!desc = 去除开屏广告、频道横幅推广、任务推广；去除首页游戏商城、热门频道；去除广场多余顶部标签；去除搜索填充词、热门搜索。
+
+
+[Argument]
+hideGameMarket = switch,true,type=boolean,tag=「首页」隐藏游戏商城
+hideHotInfo = switch,true,type=boolean,tag=「首页」隐藏热门频道
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/yuyin-api\.baizhanlive\.com\/homepage\/flashscreen\/get\?/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/yuyin-api\.baizhanlive\.com\/homepage\/homepage\/banner\?/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/web\.yy\.com\/yyvoice_task_sys\/bar\.html\?/i then reject(404)
+response if ${url} ~= /^https?:\/\/webuser-hurry\.yy\.com\/querySub\/data\/gameMarket_yuyinapp_marketmodel(?:\?|$)/i && ${response.status} == 200 && ${hideGameMarket} == true then response.json.jq("if .code == 0 and .data.info.title? == \"游戏商城\" then .data.list = [] | .data.info.title = \"\" else . end")
+response if ${url} ~= /^https?:\/\/yuyin-api\.baizhanlive\.com\/homepage\/hot\/recmTags(?:\?|$)/i && ${response.status} == 200 && ${hideHotInfo} == true then response.json.jq("if .code == 0 and (.data | type) == \"array\" then .data = [] else . end")
+response if ${url} ~= /^https?:\/\/yuyin-api\.baizhanlive\.com\/homepage\/hot\/info2(?:\?|$)/i && ${response.status} == 200 && ${hideHotInfo} == true then response.json.jq("if .code == 0 and (.data | type) == \"object\" then .data.content = [] | .data.hasMore = false | .data.offset = 0 else . end")
+response if ${url} ~= /^https:\/\/yuyin-api\.baizhanlive\.com\/postsquare\/college\/page\/tabsV3\?/i then response.json.jq(".data.tabList |= map(select(.code == \"post\" or .code == \"teamup\" or .code == \"college\" or .code == \"aiSecretRoom\"))")
+request if ${url} ~= /^https:\/\/yuyin-api\.baizhanlive\.com\/search\/search\/hotword\?/i then reject_dict(200)
+
+[Mitm]
+hostname = yuyin-api.baizhanlive.com, web.yy.com, webuser-hurry.yy.com
