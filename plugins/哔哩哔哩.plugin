@@ -15,6 +15,7 @@ hideTopTabs = switch,true,type=boolean,tag=「首页」只保留推荐分区
 hideTopSearch = switch,true,type=boolean,tag=「首页」隐藏搜索按钮
 hiddenCards = input,"直播,纪录片,电视剧,短剧,综艺",type=string,tag=「首页」屏蔽卡片
 Feed.Activity = switch,false,tag=「推荐」去除“活动大图”
+Dynamic.VideoOnly = switch,true,tag=「动态」只保留视频页
 Dynamic.MostVisited = switch,false,tag=「动态」去除“最常访问”
 Dynamic.PersonalAdCard = switch,false,tag=「动态」去除个人流广告卡片
 DM.Airborne = switch,false,tag=「弹幕」空降助手
@@ -26,6 +27,7 @@ Bottom = input,"home,dynamic,mall,mine",tag=「底部」导航栏按钮
 Mine.Switch = switch,true,tag=「我的」精简页面
 
 [Rewrite]
+response if ${url} ~= /^https:\/\/(grpc|app)\.bili(?:bili\.com|api\.net)\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynTab$/ && ${Dynamic.VideoOnly} == true then response.body.mock("text", "AAAAAFAKNwoG5YWz5rOoEiRiaWxpYmlsaTovL2ZvbGxvd2luZy9pbmRleC8yNjg0MzU0NTVAAVIFdmlkZW8SFQoG6KeG6aKREgV2aWRlbyABKAEwAQ==", 200, true) | response.header.set("Content-Type", "application/grpc") | response.header.set("grpc-status", "0")
 response if ${url} ~= /^https?:\/\/app\.bili(?:bili\.com|api\.(?:net|com))\/x\/v2\/search\/default\/words(?:\?|$)/i then response.json.jq(".data = null")
 response if ${url} ~= /^https?:\/\/app\.bili(?:bili\.com|api\.(?:net|com))\/x\/v2\/search\/square(?:\?|$)/i then response.json.jq(".data = []")
 request if ${url} ~= /^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.dynamic\.v1\.Dynamic\/DynRed(?:\?|$)/i then reject_dict(200)
