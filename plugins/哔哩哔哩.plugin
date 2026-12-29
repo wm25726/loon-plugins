@@ -1,5 +1,7 @@
 #!name = 哔哩哔哩
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5f/ff/d4/5fffd4fb-857c-eb75-1dae-6c55da7d6ee1/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg
+#!desc = 去除开屏广告；去除首页广告、竖屏视频、分区按钮、搜索按钮，只保留推荐分区，可屏蔽直播、纪录片、电视剧、短剧、综艺卡片；去除关注全部标签角标；去除搜索默认词、搜索广场、广告；去除动态热门话题、广告卡片；去除视频播放页、番剧电影、直播、评论广告；去除我的更多服务、创作中心、我的服务、离线缓存、大会员、福气商城、能量加油站、个性装扮、哔哩必连、商城首页、硬核会员等入口。
+#!homepage = https://github.com/wm25726/loon-plugins
 #!loon_version = 3.5.1(978)
 #!version = 2.0.0
 #!date = 2026-12-29
