@@ -57,6 +57,7 @@
   function transform(body) {
     if (typeof body !== 'string' || !body) return null;
     let aiReplaced = false;
+    if (body.indexOf('detail3XsmsRecommend') >= 0) { aiReplaced = true; body = body.replace(/detail3XsmsRecommend/g, 'detail3XsmsRecommendX'); }
     if (body.indexOf('detail5AiHighlight') >= 0 || body.indexOf('"aiLight"') >= 0) { aiReplaced = true;
       body = body.replace(/"detail4ShoppingAssistantSection":\["detail5AiHighlight"\]/g, '"detail4ShoppingAssistantSection":[]')
                  .replace(/detail5AiHighlight/g, 'detail5AiHighlightX')
