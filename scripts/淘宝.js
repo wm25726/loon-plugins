@@ -55,7 +55,8 @@
   }
   function transform(body) {
     if (typeof body !== 'string' || !body) return null;
-    if (body.indexOf('detail5AiHighlight') >= 0 || body.indexOf('"aiLight"') >= 0) {
+    let aiReplaced = false;
+    if (body.indexOf('detail5AiHighlight') >= 0 || body.indexOf('"aiLight"') >= 0) { aiReplaced = true;
       body = body.replace(/"detail4ShoppingAssistantSection":\["detail5AiHighlight"\]/g, '"detail4ShoppingAssistantSection":[]')
                  .replace(/detail5AiHighlight/g, 'detail5AiHighlightX')
                  .replace(/"aiLight"/g, '"aiLightX"');
@@ -63,9 +64,9 @@
     try {
       const data = JSON.parse(body);
       const changed = (reviewEnabled() && clearReviewCount(data)) | clearHcLabel(data) | clearShopBanner(data);
-      return changed ? JSON.stringify(data) : null;
+      return changed ? JSON.stringify(data) : (aiReplaced ? body : null);
     } catch (_) {}
-    if (!/^id:|(?:\r?\n)event:/.test(body)) return null;
+    if (!/^id:|(?:\r?\n)event:/.test(body)) return aiReplaced ? body : null;
     const newline = body.indexOf('\r\n') >= 0 ? '\r\n' : '\n';
     const separator = newline + newline;
     const blocks = body.split(separator);
@@ -83,7 +84,7 @@
       });
       blocks[index] = lines.join(newline);
     });
-    if (!changed) return null;
+    if (!changed) return aiReplaced ? body : null;
     if (trailer >= 0) {
       const length = byteLength(blocks.slice(0, trailer).join(separator) + separator);
       blocks[trailer] = blocks[trailer].split(newline).map(function (line) {
