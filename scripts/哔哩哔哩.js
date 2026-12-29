@@ -258,16 +258,8 @@ function __selfJSON(path, obj, options) {
     delete data.enable_bili_link;
     delete data.mall_home;
     delete data.senior_gate;
-    {
-      const vip = data.modular_vip_section;
-      if (vip && typeof vip === 'object') {
-        for (const [key, field] of [['title','text'],['subtitle','text'],['button','text'],['background','image'],['logo','light_icon'],['logo','night_icon']]) {
-          if (!vip[key] || typeof vip[key] !== 'object') vip[key] = {};
-          vip[key][field] = '';
-        }
-      }
-      if (data.use_modular_vip_section !== undefined) data.use_modular_vip_section = false;
-    }
+    delete data.modular_vip_section;
+    if (data.use_modular_vip_section !== undefined) data.use_modular_vip_section = false;
     if (data.vip?.status !== undefined) data.vip.status = 0;
   }
   return obj;
