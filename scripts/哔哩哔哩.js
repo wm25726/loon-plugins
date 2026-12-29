@@ -295,10 +295,13 @@ function __stripViewTag(msg){
 }
 function __finishView(response){
   try{
-    let body=response?.body;
+    let body=response?.bodyBytes??response?.body;
     if(body instanceof ArrayBuffer)body=new Uint8Array(body);
     else if(ArrayBuffer.isView(body))body=new Uint8Array(body.buffer,body.byteOffset,body.byteLength);
-    else if(typeof body==='string')body=Uint8Array.from(body,c=>c.charCodeAt(0)&255);
+    else if(typeof body==='string'){
+      if(/^[A-Za-z0-9+/=\s]+$/.test(body)&&body.length>100){const bin=atob(body.replace(/\s/g,''));body=Uint8Array.from(bin,c=>c.charCodeAt(0))}
+      else body=Uint8Array.from(body,c=>c.charCodeAt(0)&255);
+    }
     else return response;
     if(body.length<6||body[0]!==0)return response;
     const len=(body[1]<<24)|(body[2]<<16)|(body[3]<<8)|body[4];
@@ -308,7 +311,7 @@ function __finishView(response){
     const frame=new Uint8Array(5+stripped.length);
     frame[1]=stripped.length>>>24;frame[2]=stripped.length>>>16;frame[3]=stripped.length>>>8;frame[4]=stripped.length;
     frame.set(stripped,5);
-    return {...response,body:frame};
+    return {...response,body:frame,bodyBytes:frame};
   }catch(_){return response}
 }
 function __finish(response, path, options) {
