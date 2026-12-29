@@ -265,7 +265,7 @@ function __selfJSON(path, obj, options) {
 }
 
 
-function __pbFields(buf){const out=[];let i=0;const rv=()=>{let r=0,s=0;while(i<buf.length){const x=buf[i++];r+=(x&127)*2**s;if(x<128)return r;s+=7}throw 0};
+function __pbFields(buf){const out=[];let i=0;const rv=()=>{let r=0,s=0;while(i<buf.length){const x=buf[i++];r+=(x&127)*Math.pow(2,s);if(x<128)return r;s+=7}throw 0};
 while(i<buf.length){const start=i,k=rv(),f=Math.floor(k/8),w=k%8;let v;
 if(w===0)v=rv();else if(w===2){const l=rv();v=buf.subarray(i,i+l);i+=l;if(v.length!==l)throw 0}
 else if(w===5){v=buf.subarray(i,i+4);i+=4}else if(w===1){v=buf.subarray(i,i+8);i+=8}else throw 0;
@@ -276,7 +276,7 @@ let l=payload.length;while(l>=128){head.push(l%128+128);l=Math.floor(l/128)}head
 return __pbJoin([new Uint8Array(head),payload])}
 function __stripViewTag(msg){
   let changed=false;
-  const isTag=m=>{try{const mf=__pbFields(m.v);const r=mf[0]?.f===1&&mf[0]?.w===0&&mf[0]?.v===37&&mf.some(x=>x.f===28);
+  const isTag=m=>{try{const mf=__pbFields(m.v);const r=mf[0]&&mf[0].f===1&&mf[0].w===0&&mf[0].v===37&&mf.some(x=>x.f===28);
     if(r)changed=true;return r}catch(_){return false}};
   const out=__pbFields(msg).map(t=>{
     if(t.f!==5||t.w!==2)return t.raw;
@@ -295,7 +295,7 @@ function __stripViewTag(msg){
 }
 function __finishView(response){
   try{
-    let body=response?.bodyBytes??response?.body;
+    let body=response&&(response.bodyBytes||response.body);
     if(body instanceof ArrayBuffer)body=new Uint8Array(body);
     else if(ArrayBuffer.isView(body))body=new Uint8Array(body.buffer,body.byteOffset,body.byteLength);
     else if(typeof body==='string'){
