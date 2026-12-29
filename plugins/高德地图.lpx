@@ -1,7 +1,7 @@
 #!name=高德地图
 #!icon=https://rucu6.pages.dev/Icons/app/amap.png
 #!date=2026-12-29
-#!homepage=https://github.com/dxt1122/loon-plugins
+#!homepage=https://github.com/wm25726/loon-plugins
 #!desc = 去除开屏广告、广告下发；去除首页目的地推荐气泡和推广；去除搜索推广；去除地点详情同城推荐和推广；去除路线规划、导航结束页推广和 AI 推荐；去除打车、附近、酒店门票页面推广；去除我的足迹、语音包车辆卡片、快捷入口、活动横幅、达人任务、热门活动、猜你喜欢、达人等级。
 #!loon_version=3.5.1(983)
 
@@ -41,25 +41,25 @@ request if ${url} ~= /^https:\/\/sns\.amap\.com\/ws\/msgbox\/pull_mp\?/i then re
 response if ${url} ~= /^https:\/\/ai\.amap\.com\/v2\/drive_ai_rec\/odqs(?:\?|$)/i then response.body.replace(/^(data:[ \t]*\{[^\r\n]*?"component"[ \t]*:[ \t]*)\{"data"[ \t]*:[ \t]*\{[^\r\n]*\},[ \t]*"is_done"[ \t]*:[ \t]*false\}(\}[ \t]*\r?)$/m, "$1{\"is_done\":false}$2")
 
 [Script]
-response if ${url} ~= /^https:\/\/(?:info|m5)\.amap\.com\/ws\/shield\/search\/common\/coupon\/info/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除导航详情页推广", requires_body=true
-response if ${url} ~= /^https:\/\/(?:info|m5)\.amap\.com\/ws\/shield\/search\/poi\/detail/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除导航详情页推广", requires_body=true
-response if ${url} ~= /^https:\/\/m5-zb\.amap\.com\/ws\/boss\/(?:car\/order\/content_info|order_web\/friendly_information)/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除打车页推广卡片、弹窗", requires_body=true
-response if ${url} ~= /^https:\/\/m5-zb\.amap\.com\/ws\/promotion-web\/resource(\/home)?\?/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除打车页红点角标、天气图标", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/aos\/perception\/publicTravel\/beforeNavi\?/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除路线规划推广", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/bus\/plan\/integrate\?/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除路线规划、导航结束页推广", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/c3frontend\/af-hotel\/page\/main/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除导航详情页底部酒店、处理附近页", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/c3frontend\/af-launch\/page\/main/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除导航详情页底部酒店、处理附近页", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/c3frontend\/af-nearby\/nearby/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除导航详情页底部酒店、处理附近页", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/card-service-plan-home/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除首页推广", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除首页推广", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/perception\/drive\/(?:routeInfo|routePlan)/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除路线规划推广", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3\?/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js", {${mineFootprint}, ${mineVehicleVoice}, ${mineTools}, ${mineBanner}, ${mineTasks}, ${mineActivities}, ${mineFeed}, ${mineLevel}, ${mineOther}}) with tag="移除我的页面推广", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1\?/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除首页推广", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/search\/nearbyrec_smart\?/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除附近页推广", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/search_bff\/hotword\?/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除搜索栏推广", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/search_poi\/(?:mps|search\/sp|sug|tips_operation_location)/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除搜索详情页推广", requires_body=true
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\?/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="移除开屏广告", requires_body=true
-response if ${url} ~= /^https:\/\/render\.amap\.com\/ws\/render\/api\/data\/(?:\?|$)/i then script("https://raw.githubusercontent.com/dxt1122/loon-plugins/main/scripts/amap-self.js") with tag="隐藏首页目的地推荐气泡", requires_body=true, binary_body_mode=true
+response if ${url} ~= /^https:\/\/(?:info|m5)\.amap\.com\/ws\/shield\/search\/common\/coupon\/info/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除导航详情页推广", requires_body=true
+response if ${url} ~= /^https:\/\/(?:info|m5)\.amap\.com\/ws\/shield\/search\/poi\/detail/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除导航详情页推广", requires_body=true
+response if ${url} ~= /^https:\/\/m5-zb\.amap\.com\/ws\/boss\/(?:car\/order\/content_info|order_web\/friendly_information)/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除打车页推广卡片、弹窗", requires_body=true
+response if ${url} ~= /^https:\/\/m5-zb\.amap\.com\/ws\/promotion-web\/resource(\/home)?\?/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除打车页红点角标、天气图标", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/aos\/perception\/publicTravel\/beforeNavi\?/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除路线规划推广", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/bus\/plan\/integrate\?/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除路线规划、导航结束页推广", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/c3frontend\/af-hotel\/page\/main/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除导航详情页底部酒店、处理附近页", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/c3frontend\/af-launch\/page\/main/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除导航详情页底部酒店、处理附近页", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/c3frontend\/af-nearby\/nearby/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除导航详情页底部酒店、处理附近页", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/card-service-plan-home/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除首页推广", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除首页推广", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/perception\/drive\/(?:routeInfo|routePlan)/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除路线规划推广", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3\?/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js", {${mineFootprint}, ${mineVehicleVoice}, ${mineTools}, ${mineBanner}, ${mineTasks}, ${mineActivities}, ${mineFeed}, ${mineLevel}, ${mineOther}}) with tag="移除我的页面推广", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1\?/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除首页推广", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/search\/nearbyrec_smart\?/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除附近页推广", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/search_bff\/hotword\?/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除搜索栏推广", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/search_poi\/(?:mps|search\/sp|sug|tips_operation_location)/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除搜索详情页推广", requires_body=true
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\?/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="移除开屏广告", requires_body=true
+response if ${url} ~= /^https:\/\/render\.amap\.com\/ws\/render\/api\/data\/(?:\?|$)/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/amap-self.js") with tag="隐藏首页目的地推荐气泡", requires_body=true, binary_body_mode=true
 
 [MITM]
 hostname=*.amap.com

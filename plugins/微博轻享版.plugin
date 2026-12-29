@@ -2,7 +2,7 @@
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/74/5c/fc/745cfc55-45c7-6696-9f21-3c22a575e691/WeiboAppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg
 #!loon_version = 3.5.1(978)
 #!date = 2026-12-29
-#!homepage = https://github.com/dxt1122/loon-plugins
+#!homepage = https://github.com/wm25726/loon-plugins
 #!desc = 去除首页超话抽屉、推广助手、AI 智搜；去除搜索热门搜索、推荐用户；去除发现/趋势页话题和信息流卡片；去除关注推荐卡片、直播横栏、投票微博；去除我的会员、收藏、草稿箱、足迹等入口；去除消息营销通知、任务奖励弹窗。
 
 [Argument]

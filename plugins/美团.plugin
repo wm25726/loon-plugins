@@ -2,7 +2,7 @@
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8d/a7/7a/8da77abf-ab16-05f2-9968-4664e0376795/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/100x100bb.jpg
 #!loon_version = 3.5.1(978)
 #!date = 2026-12-29
-#!homepage = https://github.com/dxt1122/loon-plugins
+#!homepage = https://github.com/wm25726/loon-plugins
 #!desc = 去除开屏图片；去除首页分类角标、推荐瀑布流、医美推广图、听书浮窗；去除搜索默认词、热词、热门搜索、AI 气泡；去除底栏视频、小团、购物车；去除购物车顶部横幅、推荐流；去除我的推荐流、交叉推荐、钱包、工具模块、购物车角标。
 
 [Argument]

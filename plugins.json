@@ -2,67 +2,67 @@
   {
     "name": "京东",
     "file": "京东.plugin",
-    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E4%BA%AC%E4%B8%9C.plugin",
-    "sha256": "452ffdc790f384bbc383f29493944c16700122a332bc54f5c8d022890dac13b1"
+    "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E4%BA%AC%E4%B8%9C.plugin",
+    "sha256": "0ac62fc25b55c642ee9a09b84bc013ada592d6ae374a5512690617cf2cb1b0a3"
   },
   {
     "name": "小红书",
     "file": "小红书.plugin",
-    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E5%B0%8F%E7%BA%A2%E4%B9%A6.plugin",
-    "sha256": "0ee4ef422df3888958b7d717dfd248505a9bd3ea3ef34ca695693e4d6c060003"
+    "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E5%B0%8F%E7%BA%A2%E4%B9%A6.plugin",
+    "sha256": "90672dd2bf08effcf0e5d1f0500db7f7f3ea6a3861aef9de5d1f9c8b08cde30d"
   },
   {
     "name": "微博轻享版",
     "file": "微博轻享版.plugin",
-    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E5%BE%AE%E5%8D%9A%E8%BD%BB%E4%BA%AB%E7%89%88.plugin",
-    "sha256": "7ed4b547de76205aba42446d33e3d5340ff26e2a5b94d72ef283fdc78d43b8ce"
+    "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E5%BE%AE%E5%8D%9A%E8%BD%BB%E4%BA%AB%E7%89%88.plugin",
+    "sha256": "8f817029d332655154eb0b52a1615322bf3dc3eef9d08988d3e4bc27e37b6da7"
   },
   {
     "name": "淘宝",
     "file": "淘宝.plugin",
-    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E6%B7%98%E5%AE%9D.plugin",
-    "sha256": "af64ccf3e37253be1efe5fd31025321191c133a9c6f0026ebfa3817235e250ff"
+    "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E6%B7%98%E5%AE%9D.plugin",
+    "sha256": "3f2aa0a4fcb2a5f8533f083e1144ff127612c04587a74dd78f277f86a8f65be0"
   },
   {
     "name": "盒马",
     "file": "盒马.lpx",
-    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E7%9B%92%E9%A9%AC.lpx",
-    "sha256": "a48d96e42b1b31be21fcd21f347b00658a6a137386ad81f3b614444539821bca"
+    "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E7%9B%92%E9%A9%AC.lpx",
+    "sha256": "c4d9fdb6ea3f0683af531d687c3d5b753a6520ea5811c1e77386a07112683c8c"
   },
   {
     "name": "美团",
     "file": "美团.plugin",
-    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E7%BE%8E%E5%9B%A2.plugin",
-    "sha256": "e175aaf6d6d1f7c630a83d22e6a99c5f8e9f6d9f1e038e2588d7ba61b571df97"
+    "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E7%BE%8E%E5%9B%A2.plugin",
+    "sha256": "74495eddbe4095b0f00b3c47ad5f1cb603c6af44a68016d9b5a5c4266814620f"
   },
   {
     "name": "虎扑",
     "file": "虎扑.plugin",
-    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E8%99%8E%E6%89%91.plugin",
-    "sha256": "8b707c84528e2abf14d25c1a6a52d8f2b5861348104a64b573f29238badd1dba"
+    "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E8%99%8E%E6%89%91.plugin",
+    "sha256": "ef01ba48af81195da7447518e240eddb25f16116f48fcdd73eda192c4454242d"
   },
   {
     "name": "高德地图",
     "file": "高德地图.lpx",
-    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE.lpx",
-    "sha256": "fae03f56b01be3106a5a60242eeb62fdb7a1d7dfaa0a25d2b4584d21bf3f437e"
+    "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE.lpx",
+    "sha256": "749c562bd09c7c9eb138889eb3290096066daba192322cc37f46bb6a117cbd4f"
   },
   {
     "name": "YY语音",
     "file": "YY语音.plugin",
-    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/YY%E8%AF%AD%E9%9F%B3.plugin",
-    "sha256": "065dfd19a9578fbf4cc2abfd3177521b7d5481e2d866b1d6c884126bfd6f43e1"
+    "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/YY%E8%AF%AD%E9%9F%B3.plugin",
+    "sha256": "edaea8750fad99f50f4cc87f84a57ad18682742a9f5e731ff67256e55c3bda10"
   },
   {
     "name": "网上国网",
     "file": "网上国网.plugin",
-    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E7%BD%91%E4%B8%8A%E5%9B%BD%E7%BD%91.plugin",
-    "sha256": "20d7c60f9a6d4c141d812bbc099408576e3cead2ad20d3fa98f89d680be0845f"
+    "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E7%BD%91%E4%B8%8A%E5%9B%BD%E7%BD%91.plugin",
+    "sha256": "dcd74d2f321f8d0eff8924b6eb940e4c74aaf498f9336f473481bfabf26b6c5b"
   },
   {
     "name": "浙江预约挂号",
     "file": "浙江预约挂号.plugin",
-    "url": "https://raw.githubusercontent.com/dxt1122/loon-plugins/main/plugins/%E6%B5%99%E6%B1%9F%E9%A2%84%E7%BA%A6%E6%8C%82%E5%8F%B7.plugin",
-    "sha256": "8d35822facda0e722369acf772a1ae05c07ffb7f1da5ebf44884a1efb8452e40"
+    "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E6%B5%99%E6%B1%9F%E9%A2%84%E7%BA%A6%E6%8C%82%E5%8F%B7.plugin",
+    "sha256": "f32951a617a3408c36daf25c0fb476d4029957c541f64079fc33206501ea7284"
   }
 ]
