@@ -265,58 +265,7 @@ function __selfJSON(path, obj, options) {
 }
 
 
-function __pbFields(buf){const out=[];let i=0;const rv=()=>{let r=0,s=0;while(i<buf.length){const x=buf[i++];r+=(x&127)*Math.pow(2,s);if(x<128)return r;s+=7}throw 0};
-while(i<buf.length){const start=i,k=rv(),f=Math.floor(k/8),w=k%8;let v;
-if(w===0)v=rv();else if(w===2){const l=rv();v=buf.subarray(i,i+l);i+=l;if(v.length!==l)throw 0}
-else if(w===5){v=buf.subarray(i,i+4);i+=4}else if(w===1){v=buf.subarray(i,i+8);i+=8}else throw 0;
-out.push({f,w,v,raw:buf.subarray(start,i)})}return out}
-function __pbJoin(parts){const len=parts.reduce((a,p)=>a+p.length,0),out=new Uint8Array(len);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out}
-function __pbWrap(f,payload){const head=[];let k=f*8+2;while(k>=128){head.push(k%128+128);k=Math.floor(k/128)}head.push(k);
-let l=payload.length;while(l>=128){head.push(l%128+128);l=Math.floor(l/128)}head.push(l);
-return __pbJoin([new Uint8Array(head),payload])}
-function __stripViewTag(msg){
-  let changed=false;
-  const isTag=m=>{try{const mf=__pbFields(m.v);const r=mf[0]&&mf[0].f===1&&mf[0].w===0&&mf[0].v===37&&mf.some(x=>x.f===28);
-    if(r)changed=true;return r}catch(_){return false}};
-  const out=__pbFields(msg).map(t=>{
-    if(t.f!==5||t.w!==2)return t.raw;
-    const tab=__pbFields(t.v).map(a=>{
-      if(a.f!==1||a.w!==2)return a.raw;
-      const inner=__pbFields(a.v).map(b=>{
-        if(b.f!==2||b.w!==2)return b.raw;
-        const mods=__pbFields(b.v).filter(m=>!(m.f===2&&m.w===2&&isTag(m)));
-        return __pbWrap(2,__pbJoin(mods.map(x=>x.raw)));
-      });
-      return __pbWrap(1,__pbJoin(inner));
-    });
-    return __pbWrap(5,__pbJoin(tab));
-  });
-  return changed?__pbJoin(out):null;
-}
-function __finishView(response){
-  console.log('[tag] finishView',typeof (response&&response.body),response&&response.body&&response.body.length);
-  try{
-    let body=response&&(response.bodyBytes||response.body);
-    if(body instanceof ArrayBuffer)body=new Uint8Array(body);
-    else if(ArrayBuffer.isView(body))body=new Uint8Array(body.buffer,body.byteOffset,body.byteLength);
-    else if(typeof body==='string'){
-      if(/^[A-Za-z0-9+/=\s]+$/.test(body)&&body.length>100){const bin=atob(body.replace(/\s/g,''));body=Uint8Array.from(bin,c=>c.charCodeAt(0))}
-      else body=Uint8Array.from(body,c=>c.charCodeAt(0)&255);
-    }
-    else return response;
-    if(body.length<6||body[0]!==0)return response;
-    const len=(body[1]<<24)|(body[2]<<16)|(body[3]<<8)|body[4];
-    if(len!==body.length-5)return response;
-    const stripped=__stripViewTag(body.subarray(5));
-    if(!stripped)return response;
-    const frame=new Uint8Array(5+stripped.length);
-    frame[1]=stripped.length>>>24;frame[2]=stripped.length>>>16;frame[3]=stripped.length>>>8;frame[4]=stripped.length;
-    frame.set(stripped,5);
-    return {...response,body:frame,bodyBytes:frame};
-  }catch(_){return response}
-}
 function __finish(response, path, options) {
-  if (/\/View\/View$/.test(path)) return __finishView(response);
   if (!['/x/v2/feed/index','/x/resource/show/tab/v2','/x/v2/account/mine','/x/v2/account/mine/ipad'].includes(path)) return response;
   if (typeof response?.body !== 'string') return response;
   try {
