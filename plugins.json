@@ -64,5 +64,11 @@
     "file": "浙江预约挂号.plugin",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E6%B5%99%E6%B1%9F%E9%A2%84%E7%BA%A6%E6%8C%82%E5%8F%B7.plugin",
     "sha256": "f32951a617a3408c36daf25c0fb476d4029957c541f64079fc33206501ea7284"
+  },
+  {
+    "name": "哔哩哔哩",
+    "file": "哔哩哔哩.plugin",
+    "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9.plugin",
+    "sha256": "57204b36ea7102bee69e46ebcba9b6964c6a1d12f3038d04ffb7b7ef6910bfad"
   }
 ]

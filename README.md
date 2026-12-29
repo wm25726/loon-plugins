@@ -15,4 +15,4 @@
 | 高德地图 | [订阅](https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE.lpx) | 2026-12-29 | 去除开屏广告、广告下发；去除首页目的地推荐气泡和推广；去除搜索推广；去除地点详情同城推荐和推广；去除路线规划、导航结束页推广和 AI 推荐；去除打车、附近、酒店门票页面推广；去除我的足迹、语音包车辆卡片、快捷入口、活动横幅、达人任务、热门活动、猜你喜欢、达人等级。 |
 | 网上国网 | [订阅](https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E7%BD%91%E4%B8%8A%E5%9B%BD%E7%BD%91.plugin) | 2026-12-29 | 去除开屏推广；去除活动弹窗。 |
 | 浙江预约挂号 | [订阅](https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E6%B5%99%E6%B1%9F%E9%A2%84%E7%BA%A6%E6%8C%82%E5%8F%B7.plugin) | 2026-12-29 | 去除开屏推广；去除首页弹窗。 |
-
+| 哔哩哔哩 | [订阅](https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9.plugin) | 2026-12-29 | 合并 Enhanced 和 ADBlock，过滤开屏、推荐、动态、播放页和评论区广告，可自定义顶栏、底栏和「我的」页面。请停用原两份订阅，避免重复改写。 |
