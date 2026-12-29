@@ -55,6 +55,11 @@
   }
   function transform(body) {
     if (typeof body !== 'string' || !body) return null;
+    if (body.indexOf('detail5AiHighlight') >= 0 || body.indexOf('"aiLight"') >= 0) {
+      body = body.replace(/"detail4ShoppingAssistantSection":\["detail5AiHighlight"\]/g, '"detail4ShoppingAssistantSection":[]')
+                 .replace(/detail5AiHighlight/g, 'detail5AiHighlightX')
+                 .replace(/"aiLight"/g, '"aiLightX"');
+    }
     try {
       const data = JSON.parse(body);
       const changed = (reviewEnabled() && clearReviewCount(data)) | clearHcLabel(data) | clearShopBanner(data);
