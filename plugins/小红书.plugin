@@ -1,13 +1,14 @@
 #!name = 小红书
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/82/52/5f/82525f3b-5f23-e4ab-f463-2fb8aeb96424/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-29
+#!date = 2026-12-30
 #!homepage = https://github.com/wm25726/loon-plugins
-#!desc = 去除开屏广告、惊喜弹窗；去除首页关注更新角标，可屏蔽视频、直播、短剧等频道；去除信息流广告、搜索页广告；去除详情页小部件、感兴趣的人；去除图片、视频、实况照片水印。
+#!desc = 去除开屏广告、惊喜弹窗；去除首页关注更新角标，可屏蔽视频、直播、短剧等频道；去除关注页上方头像排；去除信息流广告、搜索页广告；去除详情页小部件、感兴趣的人；去除图片、视频、实况照片水印。
 
 
 [Argument]
 hideFollowUpdateBadge = switch,true,tag=「首页」隐藏关注更新角标
+hideFollowAvatarRow = switch,true,tag=「关注」隐藏上方头像排
 hiddenChannels = input,"视频,直播,短剧,RED,热点,穿搭,母婴,绘画,足球",type=string,tag=「首页」屏蔽频道
 
 [Rule]
@@ -23,6 +24,7 @@ response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\
 response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$/i then response.json.replace("data.items", "[]")
 response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint/i then response.json.replace("data.hint_words", "[]")
 response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\?/i then response.json.replace(["data.queries", "data.hint_word"], ["[]", "{}"])
+response if ${hideFollowAvatarRow} == true && ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/hey\/followfeed(?:\?|$)/i then response.json.replace("data", "[]")
 response if ${hideFollowUpdateBadge} == true && ${url} ~= /^https:\/\/rec\.xiaohongshu\.com\/api\/sns\/v1\/followings\/reddot(?:\?|$)/i then response.json.jq("if (.data? | type) == \"object\" then .data |= (. + {\"redDotExit\":0,\"type\":0,\"source\":{},\"afterExposureType\":0}) else . end")
 response if ${url} ~= /^https:\/\/rec\.xiaohongshu\.com\/api\/sns\/v6\/homefeed\/categories.*/i && ${hiddenChannels} ~= /[^,，\s　]/ then response.json.add("_loonXhsHiddenChannels", ${hiddenChannels}) | response.json.jq("(._loonXhsHiddenChannels // \"\" | gsub(\"，\"; \",\") | split(\",\") | map(gsub(\"^[[:space:]　]+|[[:space:]　]+$\"; \"\") | select(length > 0))) as $hidden | if ((.data.categories? // null) | type) == \"array\" then .data.categories |= map(select((.name? // null) as $name | ($hidden | index($name)) == null)) else . end") | response.json.delete("_loonXhsHiddenChannels")
 
