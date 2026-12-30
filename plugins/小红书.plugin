@@ -3,12 +3,12 @@
 #!loon_version = 3.5.1(983)
 #!date = 2026-12-30
 #!homepage = https://github.com/wm25726/loon-plugins
-#!desc = 去除开屏广告、惊喜弹窗；去除首页关注更新角标，可屏蔽视频、直播、短剧等频道；去除关注页上方头像排；去除信息流广告、搜索页广告；去除详情页小部件、感兴趣的人；去除图片、视频、实况照片水印。
+#!desc = 去除开屏广告、惊喜弹窗；去除首页关注更新角标，可屏蔽视频、直播、短剧等频道；去除关注页顶栏关注列表；去除信息流广告、搜索页广告；去除详情页小部件、感兴趣的人；去除图片、视频、实况照片水印。
 
 
 [Argument]
 hideFollowUpdateBadge = switch,true,tag=「首页」隐藏关注更新角标
-hideFollowAvatarRow = switch,true,tag=「关注」隐藏上方头像排
+hideFollowAvatarRow = switch,true,tag=「关注」隐藏顶栏关注列表
 hiddenChannels = input,"视频,直播,短剧,RED,热点,穿搭,母婴,绘画,足球",type=string,tag=「首页」屏蔽频道
 
 [Rule]
