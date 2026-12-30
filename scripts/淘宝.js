@@ -42,7 +42,7 @@
       if (Array.isArray(node)) {
         for (let i = node.length - 1; i >= 0; i--) {
           const item = node[i];
-          if (item && typeof item === 'object' && (item.componentKey === 'super-displace-banner' || item.componentName === 'tbshopmod-super-displace-banner' || item.name === 'tb_shop_header_black_gold_bar_25')) { node.splice(i, 1); changed = true; }
+          if (item && typeof item === 'object' && (item.componentKey === 'super-displace-banner' || item.componentName === 'tbshopmod-super-displace-banner' || item.name === 'tb_shop_header_black_gold_bar_25' || item.name === '实时热搜' || (typeof item.tItemType === 'string' && item.tItemType.indexOf('shop_search_door_hot') >= 0))) { node.splice(i, 1); changed = true; }
           else visit(item);
         }
         return;
