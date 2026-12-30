@@ -48,6 +48,7 @@
         return;
       }
       if (node.tagVO && Array.isArray(node.tagVO.tagList) && node.tagVO.tagList.length) { node.tagVO.tagList = []; changed = true; }
+      if (Array.isArray(node.rankItemList) && node.rankItemList.length) { node.rankItemList = []; changed = true; }
       if (node.endorseModuleVO) { delete node.endorseModuleVO; changed = true; }
       if (node.extra && node.extra.addition && node.extra.addition.hasCoupon === 'true') { node.extra.addition.hasCoupon = 'false'; delete node.extra.addition.text; changed = true; }
       Object.keys(node).forEach(function (key) { visit(node[key]); });
