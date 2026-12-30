@@ -3,7 +3,7 @@
 #!loon_version = 3.5.1(978)
 #!date = 2026-12-30
 #!homepage = https://github.com/wm25726/loon-plugins
-#!desc = 去除首页顶栏多余频道（可保留特价/新品）、弹窗、角标和秒送搜索热榜；去除我的钱包（可保留）；去除商品页 AI 使用说明、直播入口；去除购物车、消息、活动页推广；去除搜索结果直播中标签。
+#!desc = 去除首页顶栏多余频道（可保留特价/新品）、弹窗、角标和秒送搜索热榜；去除我的钱包（可保留）；去除商品页 AI 使用说明、直播入口；去除购物车、消息、活动页推广；去除搜索结果直播中标签、大家都在搜。
 
 [Argument]
 top_keep_tejia = switch,true,tag=「首页」保留顶栏特价
@@ -64,7 +64,7 @@ DOMAIN-SUFFIX,jingxi.com,DIRECT
 response if ${hideProductAIInstructions} == true && ${url} ~= /^https:\/\/api\.m\.jd\.com\/(?:client\.action|api)?\?(?:[^&]*&)*functionId=wareBusiness(?:&|$)/i && ${response.status} == 200 then response.json.jq("if (.floors? | type) == \"array\" then .floors |= map(if (.mId? == \"bpMainImage\") and ((try .data.markerCollect.paperBook catch null | type) == \"object\") then del(.data.markerCollect.paperBook) else . end) else . end | ([paths | select(.[-1] == \"BottomTipBar\")][0] // null) as $tip | if $tip == null then . else delpaths([$tip]) end")
 response if ${hideProductLiveEntry} == true && ${url} ~= /^https:\/\/api\.m\.jd\.com\/(?:client\.action|api)?\?(?:[^&]*&)*functionId=wareBusiness(?:&|$)/i && ${response.status} == 200 then response.json.jq("if (.floors? | type) == \"array\" then .floors |= map(if (.mId? == \"bpMasterdata\") and ((.data? | type) == \"object\") then del(.data.liveInfo) else . end) else . end | if (try .shareData.statusInfo catch null | type) == \"object\" then if (.shareData.statusInfo | has(\"livewindow\")) then .shareData.statusInfo.livewindow = false else . end else . end | ([paths | select(.[-1] == \"BottomTipBar\")][0] // null) as $tip | if $tip == null then . else delpaths([$tip]) end")
 
-response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/(?:client\.action|api)?\?(?:[^&]*&)*functionId=[^&]*search[^&]*(?:&|$)/i && ${response.status} == 200 then response.json.jq("walk(if type == \"object\" and (.shopBefore? | type) == \"array\" then .shopBefore |= map(select(.trackId != \"liveflag\")) else . end)")
+response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/(?:client\.action|api)?\?(?:[^&]*&)*functionId=[^&]*search[^&]*(?:&|$)/i && ${response.status} == 200 then response.json.jq("walk(if type == \"object\" and (.shopBefore? | type) == \"array\" then .shopBefore |= map(select(.trackId != \"liveflag\")) else . end) | walk(if type == \"object\" and (.middleTags? | type) == \"array\" then .middleTags |= map(select([.tagList[]?.uet.b_pub.labeltitle] | index(\"大家都在搜\") | not)) else . end)")
 
 [Script]
 http-request ^https?:\/\/pro\.m\.jd\.com\/jdpure\/ script-path=https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/%E4%BA%AC%E4%B8%9C.js, requires-body=false, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东去广告设置页
