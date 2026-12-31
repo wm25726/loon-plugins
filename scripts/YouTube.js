@@ -1143,7 +1143,7 @@
   const AD_TRACKING = textEncoder.encode("/pagead/");
   const GAME_CARD = textEncoder.encode("mini_game_card.eml");
   const SHORTS_CARD = textEncoder.encode("shorts_video_cell.eml");
-  const CHIP_FILTERS = ["ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_LIVE", "ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_MORE", "ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_PODCASTS", "ATTRIBUTE_FILTER_TYPE_MUSIC_BROAD"].map((s) => textEncoder.encode(s));
+  const CHIP_FILTERS = ["ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_LIVE", "ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_MORE", "ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_PODCASTS", "ATTRIBUTE_FILTER_TYPE_MUSIC_BROAD", "FEmini_feed_what_to_watch"].map((s) => textEncoder.encode(s));
   const STORE_CARD = textEncoder.encode("shopping_item_card_list.eml");
   const STORE_TAB = textEncoder.encode("store");
   const LIVE_BADGE = textEncoder.encode("youtube_outline_experimental/live_24pt");
