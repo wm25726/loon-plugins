@@ -1842,7 +1842,7 @@
     let changed = false;
     const chunks = [];
     for (const field of fields) {
-      if (field.wire === 2 && field.data.length < 3000 && CHIP_FILTERS.some((m) => containsMarker(field.data, m))) { changed = true; continue; }
+      if (field.wire === 2 && field.data.length < 20000 && CHIP_FILTERS.some((m) => containsMarker(field.data, m))) { changed = true; continue; }
       if (field.wire === 2 && field.data.length > 2) {
         const data = pruneChips(field.data, depth + 1);
         if (!sameBytes(data, field.data)) { changed = true; chunks.push(encodeField([field.no, "", "bytes"], data)); continue; }
