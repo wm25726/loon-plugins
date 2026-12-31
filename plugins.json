@@ -80,5 +80,10 @@
     "name": "酷安",
     "file": "plugins/酷安.plugin",
     "sha256": "d9243580217abbcb30f6c8cf50521f343491815500d31f5fb1093604f194673c"
+  },
+  {
+    "name": "小黑盒",
+    "file": "plugins/小黑盒.plugin",
+    "sha256": "473932a1f40a14f940f67e64cf52e552e031b20d4070f390d8354caac75eb08b"
   }
 ]
