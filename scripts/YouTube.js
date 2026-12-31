@@ -1151,9 +1151,9 @@
   const PREMIUM_UPSELL = textEncoder.encode("PApremium_upsell");
   const PREMIUM_BROWSE_ID = textEncoder.encode("SPunlimited");
   const PLAYABLES_BROWSE_ID = textEncoder.encode("FEmini_app_destination");
-  function isAdLayout(eml, blockStore) {
+  function isAdLayout(eml, blockStore, blockShorts) {
     const layout = eml?.split("|")[0];
-    return !!layout && (AD_LAYOUT.test(layout) || (blockStore && SHOPPING_LAYOUT.test(layout)));
+    return !!layout && (AD_LAYOUT.test(layout) || (blockStore && SHOPPING_LAYOUT.test(layout)) || (blockShorts && /shorts(?!_pivot_item)/.test(layout)));
   }
   function containsMarker(bytes, marker = AD_TRACKING) {
     if (!marker.length) return true;
@@ -1237,7 +1237,7 @@
   }
   function isBlockedObject(object, blockGames, blockVerticalLive, blockStore, blockShorts) {
     if (
-      isAdLayout(object.layoutRender?.eml, blockStore) ||
+      isAdLayout(object.layoutRender?.eml, blockStore, blockShorts) ||
       (blockStore && object.shoppingShelf) ||
       object.sponsoredVideo ||
       object.sponsoredDisplay ||
@@ -1296,7 +1296,7 @@
         classify &&
         ((blockShorts && object.reelShelfRenderer) || isBlockedObject(object, blockGames, blockVerticalLive, blockStore, blockShorts) ||
           (blockAi && (isAiOnlyCarousel(object) || isAiOnlyAttributeShelf(object))));
-      let empty = isAdLayout(object.renderInfo?.layoutRender?.eml, blockStore);
+      let empty = isAdLayout(object.renderInfo?.layoutRender?.eml, blockStore, blockShorts);
       if (classify && (blocked || empty)) return BLOCKED;
       if (blockAi) changed = removeAi(object) || changed;
       const state = object[wireState];
