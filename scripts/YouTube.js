@@ -1143,6 +1143,7 @@
   const AD_TRACKING = textEncoder.encode("/pagead/");
   const GAME_CARD = textEncoder.encode("mini_game_card.eml");
   const SHORTS_CARD = textEncoder.encode("shorts_video_cell.eml");
+  const COMMUNITY_FILTERS = ["FEcommunity_page", "你可能会喜欢的社区"].map((s) => textEncoder.encode(s));
   const CHIP_FILTERS = ["ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_LIVE", "ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_MORE", "ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_PODCASTS", "ATTRIBUTE_FILTER_TYPE_MUSIC_BROAD", "FEmini_feed_what_to_watch"].map((s) => textEncoder.encode(s));
   const STORE_CARD = textEncoder.encode("shopping_item_card_list.eml");
   const STORE_TAB = textEncoder.encode("store");
@@ -1834,7 +1835,7 @@
   }
 
 
-  function pruneChips(bytes, depth = 0) {
+  function pruneChips(bytes, depth = 0, markers = CHIP_FILTERS) {
     if (depth > 12) return bytes;
     let fields;
     try { fields = wireFields(bytes); } catch { return bytes; }
@@ -1842,9 +1843,9 @@
     let changed = false;
     const chunks = [];
     for (const field of fields) {
-      if (field.wire === 2 && field.data.length < 20000 && CHIP_FILTERS.some((m) => containsMarker(field.data, m))) { changed = true; continue; }
+      if (field.wire === 2 && field.data.length < 20000 && markers.some((m) => containsMarker(field.data, m))) { changed = true; continue; }
       if (field.wire === 2 && field.data.length > 2) {
-        const data = pruneChips(field.data, depth + 1);
+        const data = pruneChips(field.data, depth + 1, markers);
         if (!sameBytes(data, field.data)) { changed = true; chunks.push(encodeField([field.no, "", "bytes"], data)); continue; }
       }
       chunks.push(field.raw);
@@ -1869,13 +1870,13 @@
       if (!route || Number($response.status) >= 300 || !$response.body?.length) return $done();
       const [type, transform] = route,
         messageCodec = codec(type);
-      const message = messageCodec.fromBinary(endpoint === "browse" && readOptions({}).blockTopChips !== false ? pruneChips($response.body) : $response.body);
+      const message = messageCodec.fromBinary(endpoint === "browse" ? pruneChips(readOptions({}).blockTopChips !== false ? pruneChips($response.body) : $response.body, 0, COMMUNITY_FILTERS) : $response.body);
       const options = readOptions({
         blockUpload: true,
         blockShorts: false,
       });
       if (options.autoHd !== false) cacheQuality(responsePlayers(type, message));
-      $done(transform(message, options) ? { body: messageCodec.toBinary(message) } : {});
+      const _changed = transform(message, options); $done(_changed || endpoint === "browse" ? { body: messageCodec.toBinary(message) } : {});
     } catch (error) {
       console.log("YouTube response: " + error);
       $done();
