@@ -75,5 +75,10 @@
     "name": "YouTube",
     "file": "plugins/YouTube.plugin",
     "sha256": "57c17bcbcc39a38ef2b154fdf13c79e980e5cdf2dbe0e0e5849dfb0fa85c033c"
+  },
+  {
+    "name": "酷安",
+    "file": "plugins/酷安.plugin",
+    "sha256": "d5118cf8d5b2707a9f9a91d967bd7ae93db473dff23dc2d19d877e9bd4758330"
   }
 ]
