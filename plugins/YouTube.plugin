@@ -1,20 +1,20 @@
 #!name=YouTube
 #!desc=去除视频、信息流、搜索和 Shorts 广告；隐藏智能助手、内置游戏、商品橱窗、竖屏直播；去除首页顶栏分类；隐藏底栏上传、短片按钮和首页短片推荐；可开启自动最高画质；双语字幕翻译。
-#!icon=https://raw.githubusercontent.com/DualSubs/YouTube/main/src/assets/icon_rounded.png
+#!icon=https://rucu6.pages.dev/Icons/app/youtube.png
 #!date=2026-12-31
 #!homepage=https://github.com/wm25726/loon-plugins
 #!loon_version=3.5.1(978)
 
 [Argument]
-autoHd=switch, false, true, tag=自动最高画质, desc=自动选择 YouTube 最高画质
-blockAi=switch, false, true, tag=隐藏智能助手, desc=用于隐藏 YouTube 智能助手
-blockGames=switch, false, true, tag=隐藏内置游戏, desc=用于隐藏 YouTube 游戏服务
-blockShorts=switch, false, true, tag=隐藏短片按钮, desc=用于隐藏 YouTube 短片按钮
-blockStore=switch, false, true, tag=隐藏商品橱窗, desc=用于隐藏视频下方以及 YouTuber 主页中的商品推广
-blockUpload=switch, false, true, tag=隐藏上传按钮, desc=用于隐藏 YouTube 上传按钮
-blockVerticalLive=switch, false, true, tag=隐藏竖屏直播, desc=用于隐藏 YouTube 主页中的竖屏直播
+autoHd=switch, true, true, tag=自动最高画质, desc=自动选择 YouTube 最高画质
+blockAi=switch, true, true, tag=隐藏智能助手, desc=用于隐藏 YouTube 智能助手
+blockGames=switch, true, true, tag=隐藏内置游戏, desc=用于隐藏 YouTube 游戏服务
+blockShorts=switch, true, true, tag=隐藏短片按钮, desc=用于隐藏 YouTube 短片按钮
+blockStore=switch, true, true, tag=隐藏商品橱窗, desc=用于隐藏视频下方以及 YouTuber 主页中的商品推广
+blockUpload=switch, true, true, tag=隐藏上传按钮, desc=用于隐藏 YouTube 上传按钮
+blockVerticalLive=switch, true, true, tag=隐藏竖屏直播, desc=用于隐藏 YouTube 主页中的竖屏直播
 
-Type = select,"Official","Translate",tag=「字幕」启用类型,desc=双语字幕呈现类型
+Type = select,"Translate","Official",tag=「字幕」启用类型,desc=双语字幕呈现类型
 AutoCC = switch,true,tag=「字幕」自动显示,desc=总是自动开启字幕显示
 Position = select,"Forward","Reverse",tag=「字幕」主语言位置,desc=源语言字幕的显示位置
 Vendor = select,"Google","Microsoft",tag=「字幕」翻译服务商,desc=翻译器所使用的服务商
