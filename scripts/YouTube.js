@@ -1143,7 +1143,7 @@
   const AD_TRACKING = textEncoder.encode("/pagead/");
   const GAME_CARD = textEncoder.encode("mini_game_card.eml");
   const SHORTS_CARD = textEncoder.encode("shorts_video_cell.eml");
-  const CHIP_FILTER = textEncoder.encode("ATTRIBUTE_FILTER_TYPE_BROWSE_FEED");
+  const CHIP_FILTERS = ["ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_LIVE", "ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_MORE", "ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_PODCASTS", "ATTRIBUTE_FILTER_TYPE_MUSIC_BROAD"].map((s) => textEncoder.encode(s));
   const STORE_CARD = textEncoder.encode("shopping_item_card_list.eml");
   const STORE_TAB = textEncoder.encode("store");
   const LIVE_BADGE = textEncoder.encode("youtube_outline_experimental/live_24pt");
@@ -1254,7 +1254,7 @@
           field.no === 455507059 ||
           (blockVerticalLive && field.no === 519005951 && containsMarker(field.data, LIVE_BADGE)) ||
           (field.no === 312131490 &&
-            ((blockGames && containsMarker(field.data, GAME_CARD)) || (blockStore && containsMarker(field.data, STORE_CARD)) || (blockShorts && containsMarker(field.data, SHORTS_CARD)) || containsMarker(field.data, CHIP_FILTER)))),
+            ((blockGames && containsMarker(field.data, GAME_CARD)) || (blockStore && containsMarker(field.data, STORE_CARD)) || (blockShorts && containsMarker(field.data, SHORTS_CARD)) || CHIP_FILTERS.some((m) => containsMarker(field.data, m))))),
     );
   }
   function transformContent(
@@ -1833,6 +1833,24 @@
       : transform(bytes);
   }
 
+
+  function pruneChips(bytes, depth = 0) {
+    if (depth > 12) return bytes;
+    let fields;
+    try { fields = wireFields(bytes); } catch { return bytes; }
+    if (!fields.length) return bytes;
+    let changed = false;
+    const chunks = [];
+    for (const field of fields) {
+      if (field.wire === 2 && field.data.length < 3000 && CHIP_FILTERS.some((m) => containsMarker(field.data, m))) { changed = true; continue; }
+      if (field.wire === 2 && field.data.length > 2) {
+        const data = pruneChips(field.data, depth + 1);
+        if (!sameBytes(data, field.data)) { changed = true; chunks.push(encodeField([field.no, "", "bytes"], data)); continue; }
+      }
+      chunks.push(field.raw);
+    }
+    return changed ? concatBytes(chunks) : bytes;
+  }
   const ROUTES = {
     "navigation/resolve_url": ["ResolveUrl", transformNavigation],
     browse: ["Browse", transformContent],
@@ -1851,7 +1869,7 @@
       if (!route || Number($response.status) >= 300 || !$response.body?.length) return $done();
       const [type, transform] = route,
         messageCodec = codec(type);
-      const message = messageCodec.fromBinary($response.body);
+      const message = messageCodec.fromBinary(endpoint === "browse" ? pruneChips($response.body) : $response.body);
       const options = readOptions({
         blockUpload: true,
         blockShorts: false,
