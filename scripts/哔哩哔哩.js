@@ -356,7 +356,7 @@ switch(l){case"application/protobuf":case"application/x-protobuf":case"applicati
       if (!asyncReply && g.getPromotionalModuleLabel(module)) return false;
       const cards=module.data?.relates?.cards;
       if (module.type===_s.RELATED_RECOMMEND && Array.isArray(cards)) {
-        module.data.relates.cards=cards.filter(S);
+        for(const card of cards){const c=card.card?.[card.card.oneofKind];if(c){c.badge=void 0;c.rcmdReason=void 0}}module.data.relates.cards=cards.filter(S);changed=true;
         if (module.data.relates.cards.length!==cards.length) changed=true;
       }
       return true;
