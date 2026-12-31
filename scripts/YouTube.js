@@ -1297,8 +1297,10 @@
         ((blockShorts && object.reelShelfRenderer) || isBlockedObject(object, blockGames, blockVerticalLive, blockStore, blockShorts) ||
           (blockAi && (isAiOnlyCarousel(object) || isAiOnlyAttributeShelf(object))));
       let empty = isAdLayout(object.renderInfo?.layoutRender?.eml, blockStore, blockShorts);
+      if (empty && blockShorts && /shorts(?!_pivot_item)/.test(object.renderInfo?.layoutRender?.eml?.split("|")[0] ?? "")) blocked = true;
       if (classify && (blocked || empty)) return BLOCKED;
       if (blockAi) changed = removeAi(object) || changed;
+      if (blockShorts && object.reelShelfRenderer) changed = removeField(object, "reelShelfRenderer") || changed;
       const state = object[wireState];
       for (const name of Object.keys(object)) {
         if (!classify && state?.deferred) {
@@ -1338,7 +1340,7 @@
           if (classify && flags & BLOCKED) return BLOCKED;
           // Propagate blocked state before deleting children.
           blocked = !!(flags & BLOCKED) || blocked;
-          const remove = direct || (filterItems && flags & BLOCKED) || (pruneItems && flags & EMPTY);
+          const remove = direct || (filterItems && blockShorts && unknownFields(item).some((f) => f.wire === 2 && containsMarker(f.data, SHORTS_CARD))) || (filterItems && flags & BLOCKED) || (pruneItems && flags & EMPTY);
           if (remove) keep ??= child.slice(0, index);
           else if (keep) keep.push(item);
         }
