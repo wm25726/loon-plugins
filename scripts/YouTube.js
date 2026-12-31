@@ -1142,6 +1142,7 @@
   const SHOPPING_LAYOUT = /^(?:shopping_|products?_in_video_)[a-z0-9_]+\.eml(?:-js)?(?:-fe)?$/;
   const AD_TRACKING = textEncoder.encode("/pagead/");
   const GAME_CARD = textEncoder.encode("mini_game_card.eml");
+  const SHORTS_CARD = textEncoder.encode("shorts_video_cell.eml");
   const STORE_CARD = textEncoder.encode("shopping_item_card_list.eml");
   const STORE_TAB = textEncoder.encode("store");
   const LIVE_BADGE = textEncoder.encode("youtube_outline_experimental/live_24pt");
@@ -1233,7 +1234,7 @@
       return false;
     }
   }
-  function isBlockedObject(object, blockGames, blockVerticalLive, blockStore) {
+  function isBlockedObject(object, blockGames, blockVerticalLive, blockStore, blockShorts) {
     if (
       isAdLayout(object.layoutRender?.eml, blockStore) ||
       (blockStore && object.shoppingShelf) ||
@@ -1252,7 +1253,7 @@
           field.no === 455507059 ||
           (blockVerticalLive && field.no === 519005951 && containsMarker(field.data, LIVE_BADGE)) ||
           (field.no === 312131490 &&
-            ((blockGames && containsMarker(field.data, GAME_CARD)) || (blockStore && containsMarker(field.data, STORE_CARD))))),
+            ((blockGames && containsMarker(field.data, GAME_CARD)) || (blockStore && containsMarker(field.data, STORE_CARD)) || (blockShorts && containsMarker(field.data, SHORTS_CARD))))),
     );
   }
   function transformContent(
@@ -1292,7 +1293,7 @@
       // Classify before edits.
       let blocked =
         classify &&
-        ((blockShorts && object.reelShelfRenderer) || isBlockedObject(object, blockGames, blockVerticalLive, blockStore) ||
+        ((blockShorts && object.reelShelfRenderer) || isBlockedObject(object, blockGames, blockVerticalLive, blockStore, blockShorts) ||
           (blockAi && (isAiOnlyCarousel(object) || isAiOnlyAttributeShelf(object))));
       let empty = isAdLayout(object.renderInfo?.layoutRender?.eml, blockStore);
       if (classify && (blocked || empty)) return BLOCKED;
