@@ -1870,7 +1870,7 @@
       if (!route || Number($response.status) >= 300 || !$response.body?.length) return $done();
       const [type, transform] = route,
         messageCodec = codec(type);
-      const message = messageCodec.fromBinary(endpoint === "browse" ? pruneChips(readOptions({}).blockTopChips !== false ? pruneChips($response.body) : $response.body, 0, COMMUNITY_FILTERS) : $response.body);
+      const message = messageCodec.fromBinary(endpoint === "browse" ? readOptions({}).blockCommunity !== false ? pruneChips(readOptions({}).blockTopChips !== false ? pruneChips($response.body) : $response.body, 0, COMMUNITY_FILTERS) : (readOptions({}).blockTopChips !== false ? pruneChips($response.body) : $response.body) : $response.body);
       const options = readOptions({
         blockUpload: true,
         blockShorts: false,
