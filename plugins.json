@@ -70,5 +70,10 @@
     "file": "哔哩哔哩.plugin",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9.plugin",
     "sha256": "6881f7b4ad16f548fdb54fa7bd2171ae6c0f35f5cc3c9487677e0f728cf05484"
+  },
+  {
+    "name": "YouTube",
+    "file": "plugins/YouTube.plugin",
+    "sha256": "71355aaa4c871be009a739ec4a6d6231f5cb0ce3e24a63842e115e66111e6fde"
   }
 ]
