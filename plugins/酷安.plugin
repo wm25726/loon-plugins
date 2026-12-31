@@ -1,6 +1,5 @@
 #!name = 酷安
 #!desc = 去除首页、搜索、帖子和评论广告
-#!openUrl = https://apps.apple.com/app/id1422581869
 #!tag = 去广告
 #!loon_version = 3.5.1(998)
 #!homepage = https://github.com/wm25726/loon-plugins
