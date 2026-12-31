@@ -219,6 +219,7 @@ function __selfJSON(path, obj, options) {
   if (path === '/x/v2/feed/index' && Array.isArray(data.items)) {
     const hidden = new Set(String(options.hiddenCards || '').split(/[,，]/).map(value => value.trim())
       .filter(value => value && value !== '广告' && value !== '竖屏视频'));
+    for (const card of data.items) { delete card.rcmd_reason; delete card.rcmd_reason_style; }
     data.items = data.items.filter(card => {
       if (!card || typeof card !== 'object') return true;
       if (options.hideVertical && (card.goto === 'vertical_av' || card.card_goto === 'vertical_av')) return false;
