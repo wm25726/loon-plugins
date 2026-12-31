@@ -15,12 +15,12 @@ hideTopCategory = switch,true,type=boolean,tag=「首页」隐藏分区按钮
 hideTopTabs = switch,true,type=boolean,tag=「首页」只保留推荐分区
 hideTopSearch = switch,true,type=boolean,tag=「首页」隐藏搜索按钮
 hiddenCards = input,"直播,纪录片,电视剧,短剧,综艺",type=string,tag=「首页」屏蔽卡片
-Feed.Activity = switch,false,tag=「推荐」去除“活动大图”
+Feed.Activity = switch,true,tag=「推荐」去除“活动大图”
 Dynamic.VideoOnly = switch,true,tag=「动态」隐藏“全部”标签页
-Dynamic.MostVisited = switch,false,tag=「动态」去除“最常访问”
-Dynamic.PersonalAdCard = switch,false,tag=「动态」去除个人流广告卡片
-DM.Airborne = switch,false,tag=「弹幕」空降助手
-Reply.CommercialLinks = switch,false,tag=「评论」禁用普通评论商业跳转
+Dynamic.MostVisited = switch,true,tag=「动态」去除“最常访问”
+Dynamic.PersonalAdCard = switch,true,tag=「动态」去除个人流广告卡片
+DM.Airborne = switch,true,tag=「弹幕」空降助手
+Reply.CommercialLinks = switch,true,tag=「评论」禁用普通评论商业跳转
 Home.Top_left = select,"mine","videoshortcut",tag=「首页」顶栏（左侧）按钮（用户头像）
 Home.Top = input,"messages",tag=「首页」顶栏（右侧）按钮
 Bottom = input,"home,dynamic,mall,mine",tag=「底部」导航栏按钮
