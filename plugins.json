@@ -85,5 +85,10 @@
     "name": "小黑盒",
     "file": "plugins/小黑盒.plugin",
     "sha256": "473932a1f40a14f940f67e64cf52e552e031b20d4070f390d8354caac75eb08b"
+  },
+  {
+    "name": "美图秀秀",
+    "file": "plugins/美图秀秀.plugin",
+    "sha256": "c0de6454bcb719d132eb78eb027c0a66d502f647f9ed6f596acbfd6e954dc3ef"
   }
 ]

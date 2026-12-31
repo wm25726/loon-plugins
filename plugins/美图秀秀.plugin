@@ -1,0 +1,21 @@
+#!name = 美图秀秀
+#!desc = 去除开屏广告、横幅推广，精简我的页面
+#!tag = 去广告
+#!loon_version = 3.5.1(998)
+#!homepage = https://github.com/wm25726/loon-plugins
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MeiTu.png
+#!date = 2026-12-31
+
+[Rule]
+DOMAIN, adui.tg.meitu.com, REJECT
+
+[Rewrite]
+
+
+
+
+response if ${url} ~= /^https:\/\/api\.posters\.meitu\.com\/common\/init\.json/i then response.json.delete("data.vip")
+
+
+[MitM]
+hostname=api.posters.meitu.com

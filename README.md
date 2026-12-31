@@ -19,3 +19,4 @@
 | YouTube | [订阅](https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/YouTube.plugin) | 2026-12-31 | 去除视频、信息流、搜索和 Shorts 广告；隐藏智能助手、内置游戏、商品橱窗、竖屏直播；首页顶栏只留首页和订阅；隐藏底栏上传、短片按钮和首页短片推荐；可开启自动最高画质；双语字幕翻译。 |
 | 酷安 | [订阅](https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E9%85%B7%E5%AE%89.plugin) | 2026-12-31 | 去除首页、搜索、帖子和评论广告 |
 | 小黑盒 | [订阅](https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E5%B0%8F%E9%BB%91%E7%9B%92.plugin) | 2026-12-31 | 去除开屏广告和热点板块信息流广告 |
+| 美图秀秀 | [订阅](https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E7%BE%8E%E5%9B%BE%E7%A7%80%E7%A7%80.plugin) | 2026-12-31 | 去除开屏广告、横幅推广，精简我的页面 |
