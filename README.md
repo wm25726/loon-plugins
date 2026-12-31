@@ -16,4 +16,4 @@
 | 网上国网 | [订阅](https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E7%BD%91%E4%B8%8A%E5%9B%BD%E7%BD%91.plugin) | 2026-12-29 | 去除开屏推广；去除活动弹窗。 |
 | 浙江预约挂号 | [订阅](https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E6%B5%99%E6%B1%9F%E9%A2%84%E7%BA%A6%E6%8C%82%E5%8F%B7.plugin) | 2026-12-29 | 去除开屏推广；去除首页弹窗。 |
 | 哔哩哔哩 | [订阅](https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9.plugin) | 2026-12-29 | 去除开屏广告；去除首页广告、竖屏视频、分区按钮、搜索按钮，只保留推荐分区，可屏蔽直播、纪录片、电视剧、短剧、综艺卡片，可去除活动大图；去除搜索默认词、搜索广场、广告；去除动态“全部”标签页、关注角标，可去除最常访问、个人流广告卡片；去除视频播放页、番剧电影、直播、评论广告，可禁用普通评论商业跳转；去除我的更多服务、创作中心、我的服务、推荐服务、离线缓存、大会员、福气商城、能量加油站、个性装扮、哔哩必连、商城首页、硬核会员等入口，将「设置」放在「稍后再看」右侧；隐藏底栏「节目」 |
-| YouTube | [订阅](https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/YouTube.plugin) | 2026-12-31 | 去除视频、信息流、搜索和 Shorts 广告；隐藏智能助手、内置游戏、商品橱窗、竖屏直播；隐藏底栏上传、短片按钮和首页短片推荐；可开启自动最高画质；双语字幕翻译。 |
+| YouTube | [订阅](https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/YouTube.plugin) | 2026-12-31 | 去除视频、信息流、搜索和 Shorts 广告；隐藏智能助手、内置游戏、商品橱窗、竖屏直播；去除首页顶栏分类；隐藏底栏上传、短片按钮和首页短片推荐；可开启自动最高画质；双语字幕翻译。 |

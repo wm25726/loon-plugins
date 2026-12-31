@@ -1143,6 +1143,7 @@
   const AD_TRACKING = textEncoder.encode("/pagead/");
   const GAME_CARD = textEncoder.encode("mini_game_card.eml");
   const SHORTS_CARD = textEncoder.encode("shorts_video_cell.eml");
+  const CHIP_FILTER = textEncoder.encode("ATTRIBUTE_FILTER_TYPE_BROWSE_FEED");
   const STORE_CARD = textEncoder.encode("shopping_item_card_list.eml");
   const STORE_TAB = textEncoder.encode("store");
   const LIVE_BADGE = textEncoder.encode("youtube_outline_experimental/live_24pt");
@@ -1253,7 +1254,7 @@
           field.no === 455507059 ||
           (blockVerticalLive && field.no === 519005951 && containsMarker(field.data, LIVE_BADGE)) ||
           (field.no === 312131490 &&
-            ((blockGames && containsMarker(field.data, GAME_CARD)) || (blockStore && containsMarker(field.data, STORE_CARD)) || (blockShorts && containsMarker(field.data, SHORTS_CARD))))),
+            ((blockGames && containsMarker(field.data, GAME_CARD)) || (blockStore && containsMarker(field.data, STORE_CARD)) || (blockShorts && containsMarker(field.data, SHORTS_CARD)) || containsMarker(field.data, CHIP_FILTER)))),
     );
   }
   function transformContent(
