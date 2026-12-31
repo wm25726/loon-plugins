@@ -1,4 +1,5 @@
-#!name = 网上国网
+#!name = 网上国网去广告
+#!tag = 自制
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/43/a3/63/43a3636e-7943-87ae-0fd3-8953c4058a9f/AppIcon-0-0-1x_U007ephone-0-6-0-sRGB-85-220.png/100x100bb.jpg
 #!desc = 去除开屏推广；去除活动弹窗。
 #!homepage = https://github.com/wm25726/loon-plugins

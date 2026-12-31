@@ -1,94 +1,94 @@
 [
   {
-    "name": "京东",
+    "name": "京东去广告",
     "file": "京东.plugin",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E4%BA%AC%E4%B8%9C.plugin",
-    "sha256": "abadf4b43a969d347d0d2a867f3204eda0296a841fc7b2c9d1b1caa7782f4552"
+    "sha256": "c8c84f25625a936659de7c1fb9663e17324c8d43084e39c56b5be3ac47985689"
   },
   {
-    "name": "小红书",
+    "name": "小红书去广告",
     "file": "小红书.plugin",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E5%B0%8F%E7%BA%A2%E4%B9%A6.plugin",
-    "sha256": "8df3610ebf114376dc2bf087c4c9b294928b48e861a1f4186938ac759ad412b7"
+    "sha256": "57c4c4473f4af1eb5a691fb698030bcca0f3276f33406b9fcfafda521b68fe64"
   },
   {
-    "name": "微博轻享版",
+    "name": "微博轻享版去广告",
     "file": "微博轻享版.plugin",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E5%BE%AE%E5%8D%9A%E8%BD%BB%E4%BA%AB%E7%89%88.plugin",
-    "sha256": "8f817029d332655154eb0b52a1615322bf3dc3eef9d08988d3e4bc27e37b6da7"
+    "sha256": "bd03a368536c24149d119ccb23182310ce48d67f7873a4bf9ac97ff0e575cb76"
   },
   {
-    "name": "淘宝",
+    "name": "淘宝去广告",
     "file": "淘宝.plugin",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E6%B7%98%E5%AE%9D.plugin",
-    "sha256": "13663980a433056017e925e63b0ee42c8713066360cd2378d70052936ecfbe85"
+    "sha256": "040200cb60f08b2c28641259d9df2221c368c11f5455f4c24bc79a6ba52d1732"
   },
   {
-    "name": "盒马",
+    "name": "盒马去广告",
     "file": "盒马.lpx",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E7%9B%92%E9%A9%AC.lpx",
-    "sha256": "c4d9fdb6ea3f0683af531d687c3d5b753a6520ea5811c1e77386a07112683c8c"
+    "sha256": "894722a9bb8dbcd422813b5beded3f53027f9cdc95d3b520bf69c3e46c6687c7"
   },
   {
-    "name": "美团",
+    "name": "美团去广告",
     "file": "美团.plugin",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E7%BE%8E%E5%9B%A2.plugin",
-    "sha256": "74495eddbe4095b0f00b3c47ad5f1cb603c6af44a68016d9b5a5c4266814620f"
+    "sha256": "f799065b51a3c9f4dc99f8fb9432c795dde3df64ad6430cf7e5c01051e753613"
   },
   {
-    "name": "虎扑",
+    "name": "虎扑去广告",
     "file": "虎扑.plugin",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E8%99%8E%E6%89%91.plugin",
-    "sha256": "ef01ba48af81195da7447518e240eddb25f16116f48fcdd73eda192c4454242d"
+    "sha256": "52fe4c682445a631103c4a6b50b62018a5c0339d24d066a79711a3fc4a144ef9"
   },
   {
-    "name": "高德地图",
+    "name": "高德地图去广告",
     "file": "高德地图.lpx",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE.lpx",
-    "sha256": "749c562bd09c7c9eb138889eb3290096066daba192322cc37f46bb6a117cbd4f"
+    "sha256": "97c4fb2132ccbed96c833f2844eb9f599d56f47d1fa2a606a7ab7ea390c5672b"
   },
   {
-    "name": "YY语音",
+    "name": "YY语音去广告",
     "file": "YY语音.plugin",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/YY%E8%AF%AD%E9%9F%B3.plugin",
-    "sha256": "edaea8750fad99f50f4cc87f84a57ad18682742a9f5e731ff67256e55c3bda10"
+    "sha256": "37f6854afbcbbb75581e009efa9c8dd92190cdb3f0123b311a28061e8348a876"
   },
   {
-    "name": "网上国网",
+    "name": "网上国网去广告",
     "file": "网上国网.plugin",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E7%BD%91%E4%B8%8A%E5%9B%BD%E7%BD%91.plugin",
-    "sha256": "dcd74d2f321f8d0eff8924b6eb940e4c74aaf498f9336f473481bfabf26b6c5b"
+    "sha256": "f9291492f0e485322a9d161337f4f2264646d8bddf016df5b247176a65f13f2b"
   },
   {
-    "name": "浙江预约挂号",
+    "name": "浙江预约挂号去广告",
     "file": "浙江预约挂号.plugin",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E6%B5%99%E6%B1%9F%E9%A2%84%E7%BA%A6%E6%8C%82%E5%8F%B7.plugin",
-    "sha256": "f32951a617a3408c36daf25c0fb476d4029957c541f64079fc33206501ea7284"
+    "sha256": "7632d1188262cff98fe707fb051f81ef00d6f6e9100dd9de3c3db517b38e3b16"
   },
   {
-    "name": "哔哩哔哩",
+    "name": "哔哩哔哩去广告",
     "file": "哔哩哔哩.plugin",
     "url": "https://raw.githubusercontent.com/wm25726/loon-plugins/main/plugins/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9.plugin",
-    "sha256": "6881f7b4ad16f548fdb54fa7bd2171ae6c0f35f5cc3c9487677e0f728cf05484"
+    "sha256": "893a40096042a0041091e5d0c9158868dfa7b53d2a7c446c375c7f21b2d94b85"
   },
   {
-    "name": "YouTube",
+    "name": "YouTube去广告",
     "file": "plugins/YouTube.plugin",
-    "sha256": "57c17bcbcc39a38ef2b154fdf13c79e980e5cdf2dbe0e0e5849dfb0fa85c033c"
+    "sha256": "9331bd6a0b9ef0589741047fb2a05bc6ea648cf188308af1089db0bac31e1659"
   },
   {
-    "name": "酷安",
+    "name": "酷安去广告",
     "file": "plugins/酷安.plugin",
-    "sha256": "d9243580217abbcb30f6c8cf50521f343491815500d31f5fb1093604f194673c"
+    "sha256": "0d79b4d33b059f7719fef61de29ada36d09ea583b798b162fca63b6f4243ffa2"
   },
   {
-    "name": "小黑盒",
+    "name": "小黑盒去广告",
     "file": "plugins/小黑盒.plugin",
-    "sha256": "473932a1f40a14f940f67e64cf52e552e031b20d4070f390d8354caac75eb08b"
+    "sha256": "a9d5b5579f2f4766aa5321b9d0ce6c466a82966ab7028917d4c06de539867e57"
   },
   {
-    "name": "美图秀秀",
+    "name": "美图秀秀去广告",
     "file": "plugins/美图秀秀.plugin",
-    "sha256": "c0de6454bcb719d132eb78eb027c0a66d502f647f9ed6f596acbfd6e954dc3ef"
+    "sha256": "d64553e075c27327e34251df281747f8c88664b8685419a536f87e6799873d4a"
   }
 ]
