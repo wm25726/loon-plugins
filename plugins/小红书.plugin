@@ -2,9 +2,9 @@
 #!tag = 自制
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/82/52/5f/82525f3b-5f23-e4ab-f463-2fb8aeb96424/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-30
+#!date = 2027-01-01
 #!homepage = https://github.com/wm25726/loon-plugins
-#!desc = 去除开屏广告、惊喜弹窗；去除首页关注更新角标，可屏蔽视频、直播、短剧等频道；去除关注页顶栏关注列表；去除信息流广告、搜索页广告；去除详情页小部件、感兴趣的人；去除图片、视频、实况照片水印。
+#!desc = 去除开屏广告、惊喜弹窗；去除首页关注更新角标，可屏蔽视频、直播、短剧等频道；去除关注页顶栏关注列表；去除信息流广告、搜索页广告、搜索年度诗篇；去除详情页小部件、感兴趣的人；去除图片、视频、实况照片水印。
 
 
 [Argument]
@@ -22,6 +22,7 @@ request if ${url} ~= /^https:\/\/www\.xiaohongshu\.com\/api\/marketing\/box\/tri
 request if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v2\/guide\/user_banner|v3\/note\/guide)/i then reject_dict(200)
 request if ${url} ~= /^https:\/\/www\.xiaohongshu\.com\/api\/sns\/(?:v1\/ads\/resource|v2\/hey\/\w+\/hey_gallery)/i then reject_dict(200)
 response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$/i then response.json.replace("data", "{}")
+response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/banner(?:\?|$)/i then response.json.replace("data", "{}")
 response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$/i then response.json.replace("data.items", "[]")
 response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint/i then response.json.replace("data.hint_words", "[]")
 response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\?/i then response.json.replace(["data.queries", "data.hint_word"], ["[]", "{}"])
