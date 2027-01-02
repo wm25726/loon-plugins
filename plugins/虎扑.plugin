@@ -2,9 +2,9 @@
 #!tag = 自制
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a1/c1/ff/a1c1ffa0-6bc6-436a-a9ba-ac7d0a5243a2/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.jpg
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-29
+#!date = 2027-01-02
 #!homepage = https://github.com/wm25726/loon-plugins
-#!desc = 去除开屏横幅；去除首页热榜、你玩过的、红点、热议标签、评分榜；去除搜索热词；去除底栏发帖、专区、评分；去除我的消息、评分记录、关注浏览模块、会员信息。
+#!desc = 去除开屏横幅；去除首页热榜、你玩过的、红点、热议标签、评分榜；去除搜索热词、榜单；去除底栏发帖、专区、评分；去除我的消息、评分记录、关注浏览模块、会员信息。
 
 
 [Argument]
@@ -17,7 +17,7 @@ hideMineMessage = switch,true,type=boolean,tag=「我的」隐藏消息评分关
 
 [Rewrite]
 request if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/reddot\/v1\/app\/getReddot/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/(bbsallapi\/tag\/v1\/heatTag|bbsrankapi\/v1\/rating\/list)/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/(bbsallapi\/tag\/v1\/heatTag|bbsrankapi\/(?:bff\/)?v1\/rating\/list)/i then reject_dict(200)
 request if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/search\/v2\/(hintkeylist|hotkeylist)/i then reject_dict(200)
 request if ${url} ~= /^https:\/\/goblin\.hupu\.com\/\d\/\d\.\d\.\d+\/interfaceAd\/getOther\/v\d/i then reject_dict(200)
 request if ${url} ~= /^https:\/\/goblin\.hupu\.com\/\d\/\d\.\d\.\d+\/interfaceAd\/getOther\/batch/i then reject_dict(200)
