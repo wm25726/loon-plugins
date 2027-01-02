@@ -32,13 +32,4 @@ if (url.includes("/bplapi/user/v1/more")) {
     if (obj.result) delete obj.result.vipInfo;
 }
 
-if (url.includes("/basketballapi/news/v3/tab")) {
-    const hide = [];
-    if (args.hideTactics) hide.push("战术百科");
-    if (args.hide2KGame) hide.push("2K手游");
-    if (hide.length && Array.isArray(obj.result)) {
-        obj.result = obj.result.filter(item => !(item && hide.includes(item.name)));
-    }
-}
-
 $done({ body: JSON.stringify(obj) });
