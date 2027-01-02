@@ -30,12 +30,12 @@ response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/3\/.*\/bplapi\/de
 response if ${url} ~= /bbsallapi\/lego\/data/i && ${hideMineMessage} == true then response.json.jq("del(.data.cards[]? | select(.code? == \"infobox\" or .code? == \"multiIcon\" or .code? == \"userScore\" or .code? == \"grids\"))")
 
 [Script]
-response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/3\/[^\/?]+\/buffer\/hotList(?:\?|$)/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js", {${hidePlayed}}) with tag="首页热榜横幅与你玩过的", requires_body=true
-response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/3\/8\.1\.9\/bplapi\/device\/v1\/nav\/getBottomNav.*/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js", {${hidePost}, ${hideSection}, ${hideRating}}) with tag="底栏精简", requires_body=true
-response if ${url} ~= /^https:\/\/fairy\.mobileapi\.hupu\.com\/mang\/preview\/banners/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js") with tag="开屏横幅", requires_body=true
-response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js") with tag="我的会员信息", requires_body=true
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/3\/[^\/?]+\/buffer\/hotList(?:\?|$)/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js?v=20270102", {${hidePlayed}}) with tag="首页热榜横幅与你玩过的", requires_body=true
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/3\/8\.1\.9\/bplapi\/device\/v1\/nav\/getBottomNav.*/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js?v=20270102", {${hidePost}, ${hideSection}, ${hideRating}}) with tag="底栏精简", requires_body=true
+response if ${url} ~= /^https:\/\/fairy\.mobileapi\.hupu\.com\/mang\/preview\/banners/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js?v=20270102") with tag="开屏横幅", requires_body=true
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js?v=20270102") with tag="我的会员信息", requires_body=true
 
-response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/basketballapi\/news\/v3\/tab/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js", {${hideTactics}, ${hide2KGame}}) with tag="赛事图标精简", requires_body=true
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/basketballapi\/news\/v3\/tab/i then script("https://raw.githubusercontent.com/wm25726/loon-plugins/main/scripts/%E8%99%8E%E6%89%91.js?v=20270102", {${hideTactics}, ${hide2KGame}}) with tag="赛事图标精简", requires_body=true
 
 [Mitm]
 hostname = games.mobileapi.hupu.com, bbs.mobileapi.hupu.com, fairy.mobileapi.hupu.com, goblin.hupu.com
